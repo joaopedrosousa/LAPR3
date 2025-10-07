@@ -1,0 +1,84 @@
+-- Registar novos produtos, garantindo que não haja duplicidades e que os relacionamentos com famílias existentes sejam válidos.
+
+CREATE OR REPLACE FUNCTION register_product (
+    p_product_id IN VARCHAR2,
+    p_name IN VARCHAR2,
+    p_description IN VARCHAR2,
+    p_family_id IN NUMBER
+)
+RETURN VARCHAR2
+IS
+    v_count NUMBER;
+BEGIN
+    -- Check if the product ID already exists in the Product table
+    SELECT COUNT(*) INTO v_count
+    FROM Product
+    WHERE Product_ID = p_product_id;
+
+    IF v_count > 0 THEN
+        -- Raise an application error if the product ID already exists
+        RAISE_APPLICATION_ERROR(-20004, 'Error: Product with this ID already exists.');
+    END IF;
+
+    -- Check if the product name already exists in the Product table
+    SELECT COUNT(*) INTO v_count
+    FROM Product
+    WHERE name = p_name;
+
+    IF v_count > 0 THEN
+        -- Raise an application error if the product name already exists
+        RAISE_APPLICATION_ERROR(-20005, 'Error: Product with this name already exists.');
+    END IF;
+
+    -- Check if the Product Family exists
+    SELECT COUNT(*) INTO v_count
+    FROM Product_Family
+    WHERE family_ID = p_family_id;
+
+    IF v_count = 0 THEN
+        -- Raise an application error if the family ID does not exist
+        RAISE_APPLICATION_ERROR(-20006, 'Error: Product Family does not exist.');
+    END IF;
+
+    -- Insert the new product into the Product table
+    INSERT INTO Product (Product_ID, name, description, FKfamily_ID)
+    VALUES (p_product_id, p_name, p_description, p_family_id);
+
+    -- Commit the transaction
+    COMMIT;
+
+    RETURN 'Success: Product registered successfully.';
+EXCEPTION
+    WHEN OTHERS THEN
+
+        ROLLBACK;
+
+        RAISE_APPLICATION_ERROR(-20003, 'Unexpected error occurred: ' || SQLERRM);
+END register_product;
+
+-----------------------------------------------------
+
+-- creates the product
+DECLARE
+    result VARCHAR2(255);
+BEGIN
+    result := register_product('P001', 'Product Name', 'Product Description', '0');
+    DBMS_OUTPUT.PUT_LINE(result);
+END;
+
+-- Product name already exists
+DECLARE
+    result VARCHAR2(255);
+BEGIN
+    result := register_product('P002', 'Product Name', 'New Description', '0');
+    DBMS_OUTPUT.PUT_LINE(result);
+END;
+
+
+--Product family doest exist
+DECLARE
+    result VARCHAR2(255);
+BEGIN
+    result := register_product('P004', 'Another Product', 'Another Description', '999');
+    DBMS_OUTPUT.PUT_LINE(result);
+END;

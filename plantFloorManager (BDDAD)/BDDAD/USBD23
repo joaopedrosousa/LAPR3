@@ -1,0 +1,65 @@
+CREATE OR REPLACE TRIGGER check_execution_time
+BEFORE INSERT OR UPDATE ON Operation
+FOR EACH ROW
+DECLARE
+    v_max_exec_time NUMBER;
+BEGIN
+    -- Obter o tempo máximo de execução permitido para o tipo de operação
+    SELECT MIN(ow.MaxExecTime)
+    INTO v_max_exec_time
+    FROM Operation_Workstation ow
+    WHERE ow.FkOperationType_ID = :NEW.FKOperationType_ID;
+
+    -- Tratar o caso em que não há estações associadas ao tipo de operação
+    IF v_max_exec_time IS NULL THEN
+        RAISE_APPLICATION_ERROR(
+            -20002,
+            'Não há estações de trabalho configuradas para o tipo de operação especificado.'
+        );
+    END IF;
+
+    -- Verificar se o tempo de execução esperado excede o máximo permitido
+    IF :NEW.ExpectedTime > v_max_exec_time THEN
+        RAISE_APPLICATION_ERROR(
+            -20001,
+            'O tempo de execução esperado (' || :NEW.ExpectedTime ||
+            ') excede o tempo máximo permitido (' || v_max_exec_time || 
+            ') para o tipo de operação.'
+        );
+    END IF;
+END;
+/
+
+ -- Insere uma operação válida
+BEGIN
+    INSERT INTO Operation (Operation_ID, FKOperationType_ID, nextOperation_ID, Product_ID, OutputPart_ID, Outputquantity, ExpectedTime, unit)
+    VALUES ('210', '5647', NULL, 'AS12947S20', 'AS12947S20', '120', 'unit'); -- Limite para 5647: 140
+
+    DBMS_OUTPUT.PUT_LINE('Operação válida inserida com sucesso.');
+END;
+/
+
+-- Inserir uma operação inválida
+BEGIN
+    BEGIN
+        INSERT INTO Operation (Operation_ID, FKOperationType_ID, nextOperation_ID, Product_ID, OutputPart_ID, Outputquantity, ExpectedTime, unit)
+        VALUES ('211', '5647', NULL, 'AS12947S20', 'AS12947S20', 1, 150, 'unit'); -- Limite para 5647: 140
+    EXCEPTION
+        WHEN OTHERS THEN
+            DBMS_OUTPUT.PUT_LINE('Erro esperado (tempo excedido): ' || SQLERRM);
+    END;
+END;
+/
+
+-- Insere uma operação com tipo sem maquina associada
+BEGIN
+    BEGIN
+        INSERT INTO Operation (Operation_ID, FKOperationType_ID, nextOperation_ID, Product_ID, OutputPart_ID, Outputquantity, ExpectedTime, unit)
+        VALUES ('212', '9999', NULL, 'AS12947S20', 'AS12947S20', '50', '120', 'unit'); -- Incluído Outputquantity e ExpectedTime corretos
+    EXCEPTION
+        WHEN OTHERS THEN
+            DBMS_OUTPUT.PUT_LINE('Erro esperado (sem estações associadas): ' || SQLERRM);
+    END;
+END;
+/
+

@@ -1,0 +1,99 @@
+-USBDDAD 05
+
+SELECT P.product_ID, P.name AS product_name,
+       C.name AS customer_name, PO.quantity,
+       O.delivery_date
+FROM Product P
+JOIN Product_Order PO ON P.product_ID = PO.FKproduct_ID
+JOIN "Order" O ON PO.FKorder_ID = O.order_ID
+JOIN Client C ON O.FKclient_ID = C.client_ID
+WHERE O.delivery_date BETWEEN TO_DATE('2024-09-23', 'YYYY-MM-DD')
+    AND TO_DATE('2024-09-25', 'YYYY-MM-DD')
+ORDER BY O.delivery_date, C.name, P.product_ID;
+
+
+-USBDDAD 06
+
+SELECT DISTINCT
+    O.order_ID,
+    O.FKclient_ID,
+    WT.name AS workstation_type
+FROM
+    "Order" O
+JOIN
+    Product_Order PO ON O.order_ID = PO.FKorder_ID
+JOIN
+    Production_Order ProdO ON PO.FKproduct_ID = ProdO.FKproduct_ID
+JOIN
+    Product P ON ProdO.FKproduct_ID = P.product_ID
+JOIN
+    Bill_of_operation BO ON P.FKfamily_ID = BO.FKfamily_ID
+JOIN
+    Operation_Workstation OW ON BO.FKoperation_ID = OW.FKoperation_ID
+JOIN
+    Workstation_Type WT ON OW.FKtype = WT.type_station
+WHERE
+    O.order_ID = 3;
+
+
+-USBDDAD 07
+
+SELECT
+    prod.FKorder_ID AS production_order_id,
+    c.name AS Componente_name,
+    SUM(bm.quantity) AS total_quantity -- somei todos os componentes iguais, basta tirar o SUM e aparece tudo um por um
+FROM
+    Production_Order prod
+JOIN
+    Product_Order po ON prod.FKproduct_ID = po.FKproduct_ID
+JOIN
+    Bill_of_materials bm ON prod.FKproduct_ID = bm.Fkproduct_ID
+JOIN
+    Component c ON bm.FKpartNumber = c.partNumber
+WHERE
+    prod.FKorder_ID = 2
+GROUP BY
+    prod.FKorder_ID, c.name;
+
+
+-USBDDAD 08
+
+SELECT DISTINCT O.operation_ID, O.description
+FROM Operation O
+JOIN Operation_Workstation OW ON O.operation_ID = OW.Fkoperation_ID
+JOIN Workstation W ON OW.FKtype = W.FKtype
+JOIN Workstation_Type WT ON W.FKtype = WT.type_station
+ORDER BY O.operation_ID;
+
+
+-USBDDAD 09
+
+SELECT DISTINCT
+    O.operation_ID,
+    O.description AS operation_description,
+    WT.name AS workstation_type
+FROM
+    Product P
+JOIN
+    Product_Family PF ON P.FKfamily_ID = PF.family_ID
+JOIN
+    Bill_of_operation BOO ON PF.family_ID = BOO.Fkfamily_ID
+JOIN
+    Operation O ON BOO.Fkoperation_ID = O.operation_ID
+JOIN
+    Operation_Workstation OW ON O.operation_ID = OW.Fkoperation_ID
+JOIN
+    Workstation W ON OW.FKtype = W.FKtype
+JOIN
+    Workstation_Type WT ON W.FKtype = WT.type_station
+WHERE
+    P.product_ID = 'AS12945T22';
+
+id dos produtos:
+AS12945T22
+AS12945S22
+AS12945S20
+AS12945S17
+AS12945P17
+AS12945S48
+AS12945G48

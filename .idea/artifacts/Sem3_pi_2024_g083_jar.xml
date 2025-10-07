@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="Sem3-pi-2024-g083:jar">
+    <output-path>$PROJECT_DIR$/target/artifacts/Sem3_pi_2024_g083_jar</output-path>
+    <root id="archive" name="Sem3-pi-2024-g083.jar">
+      <element id="module-output" name="Sem3-pi-2024-g083" />
+    </root>
+  </artifact>
+</component>

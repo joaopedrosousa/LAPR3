@@ -1,0 +1,34 @@
+-- Consulta e identifica o produto com o maior número de operações na Bill of Operations (BOO).
+
+WITH OperationChain (Operation_id, FKProduct_ID, chain_member) AS (
+    -- Base case: Start with final products (those that appear as FKProduct_ID but not in nextOperation_id)
+    SELECT
+        Operation_id,
+        FKProduct_ID,
+        Operation_id as chain_member
+    FROM Operation o1
+    WHERE FKProduct_ID LIKE 'AS%'
+
+    UNION ALL
+
+    -- Recursive case: Find all preceding operations
+    SELECT
+        o2.Operation_id,
+        oc.FKProduct_ID,
+        o2.Operation_id as chain_member
+    FROM Operation o2
+    INNER JOIN OperationChain oc ON o2.nextOperation_id = oc.Operation_id
+),
+ProductCounts AS (
+    SELECT
+        FKProduct_ID,
+        COUNT(*) as operation_count,
+        LISTAGG(chain_member, ', ')
+        WITHIN GROUP (ORDER BY chain_member) as operations
+    FROM OperationChain
+    GROUP BY FKProduct_ID
+)
+SELECT *
+FROM ProductCounts
+WHERE operation_count = (SELECT MAX(operation_count) FROM ProductCounts)
+ORDER BY FKProduct_ID;

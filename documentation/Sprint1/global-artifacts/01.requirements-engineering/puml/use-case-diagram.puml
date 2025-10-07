@@ -1,0 +1,67 @@
+@startuml
+'skinparam monochrome true
+skinparam packageStyle rectangle
+'skinparam shadowing false
+
+
+
+
+
+left to right direction
+
+rectangle "System Actors" as actors {
+    actor "Product Owner" as PO
+    actor "Production Manager" as PM
+    actor "Plant Floor Manager" as PFM
+}
+
+
+
+
+rectangle "Use Cases" as usecases{
+
+    usecase "UC BD01 -As a Product Owner, I want a data glossary to be created" as UCBD01
+             PO --> UCBD01
+    usecase "UC BD02 - As a Product Owner, I want the relational model to be created" as UCBD02
+             PO --> UCBD02
+    usecase "UC BD03 - As a Product Owner, I want the relational model to be instantiated" as UCBD03
+             PO --> UCBD03
+    usecase "UC BD04 -As a Product Owner, I want to import data from a legacy system and deliver it on a spreadsheet" as UCBD04
+             PO --> UCBD04
+    usecase "UC BD05 -  As a Production Manager, I want to know, for each product, the orders to be delivered" as UCBD05
+             PM --> UCBD05
+    usecase "UC BD06 -  As a Production Manager, I want to know the types of workstations used in a given order" as UCBD06
+             PM --> UCBD06
+    usecase "UC BD07 - As a Production Manager, I want to know the components to be ordered to fulfill a given production order" as UCBD07
+             PM --> UCBD07
+    usecase "UC BD08 - As a Plant Floor Manager, I want to know the different operations the factory supports." as UCBD08
+             PFM --> UCBD08
+    usecase "UC BD09 - As a Plant Floor Manager, I want to get the operations sequence as well as get the respective type of workstation" as UCBD09
+            PFM --> UCBD09
+
+    usecase "UC EI01 - Define the adequate data structures to store the information imported from the files." as UCEI001
+
+    usecase "UC EI02 - Implement a simulator that processes all the items" as UCEI02
+
+    usecase "UC EI03 - Calculate the total production time for the items" as UCEI03
+
+    usecase "UC EI04 - Calculate execution times by each operation." as UCEI04
+
+    usecase "UC EI05 - Present a list of machines with total time of operation, and percentages relative to the operation time and total execution time" as UCEI05
+
+    usecase "UC EI06 - Present average execution times per operation and the corresponding waiting times" as UCEI06
+
+    usecase "UC EI07 - Produce a listing representing the flow dependency between machines." as UCEI07
+
+    usecase "UC EI09 - Consider an improvement to the simulator developed in USEI02 that takes into account a processing order based on priority." as UCEI08
+
+    usecase "UC PL01 - As a Product Owner, I want the domain model to be created." as UCPL01
+                PO --> UCPL01
+
+    usecase "UC PL02 - As a Product Owner, I intend to present the simulation tools’ functionality and results through a user-friendly text-based interface." as UCPL02
+                PO --> UCPL02
+
+    usecase "UC PL03 - As a Product Owner, I want the visualize the Product Struture." as UCPL03
+                PO --> UCPL03
+
+@enduml

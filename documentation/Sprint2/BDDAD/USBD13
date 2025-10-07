@@ -1,0 +1,80 @@
+-- Listar todas as operações e estações de trabalho relacionadas à produção de um produto.
+
+CREATE OR REPLACE FUNCTION get_operations_chain(p_product_id IN VARCHAR2) 
+RETURN SYS_REFCURSOR 
+IS
+    v_result SYS_REFCURSOR;
+BEGIN
+    OPEN v_result FOR
+    WITH OperationChain (operation_id, operation_description) AS (
+        -- Base case: Start with operations directly associated with the product
+        SELECT 
+            o.Operation_id,
+            ot.description as operation_description
+        FROM Operation o
+        JOIN Operation_Type ot ON o.FKoperationTypeid = ot.operationTypeid
+        WHERE o.FKProduct_ID = p_product_id
+        
+        UNION ALL
+        
+        -- Recursive case: Find all preceding operations
+        SELECT 
+            o2.Operation_id,
+            ot.description as operation_description
+        FROM Operation o2
+        INNER JOIN OperationChain oc ON o2.nextOperation_id = oc.operation_id
+        JOIN Operation_Type ot ON o2.FKoperationTypeid = ot.operationTypeid
+    )
+    SELECT 
+        DISTINCT operation_id,
+        operation_description
+    FROM OperationChain
+    ORDER BY operation_id;
+    
+    RETURN v_result;
+END;
+/
+
+------------------
+
+DECLARE
+    v_operations_cursor SYS_REFCURSOR;
+    v_operation_id NUMBER;
+    v_operation_description VARCHAR2(255);
+BEGIN
+    -- Substitua 'AS12946S22' pelo ID do produto que deseja testar
+    v_operations_cursor := get_operations_chain('AS12946S22');
+    
+    LOOP
+        FETCH v_operations_cursor INTO v_operation_id, v_operation_description;
+        EXIT WHEN v_operations_cursor%NOTFOUND;
+        
+        -- Exibe os detalhes das operações no formato solicitado
+        DBMS_OUTPUT.PUT_LINE('Operation ID: ' || v_operation_id || 
+                             ', Workstation: ' || v_operation_description);
+    END LOOP;
+    
+    CLOSE v_operations_cursor;
+END;
+/
+DECLARE
+    v_operations_cursor SYS_REFCURSOR;
+    v_operation_id NUMBER;
+    v_operation_description VARCHAR2(255);
+BEGIN
+    -- Substitua 'AS12946S22' pelo ID do produto que deseja testar
+    v_operations_cursor := get_operations_chain('AS12946S22');
+    
+    LOOP
+        FETCH v_operations_cursor INTO v_operation_id, v_operation_description;
+        EXIT WHEN v_operations_cursor%NOTFOUND;
+        
+        -- Exibe os detalhes das operações no formato solicitado
+        DBMS_OUTPUT.PUT_LINE('Operation ID: ' || v_operation_id || 
+                             ', Workstation: ' || v_operation_description);
+    END LOOP;
+    
+    CLOSE v_operations_cursor;
+END;
+/
+

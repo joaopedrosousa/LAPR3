@@ -1,0 +1,54 @@
+@startuml
+class Simulator {
+    - List<Article> items
+    - List<WorkStation> workStations
+    - Map<String, Queue<Article>> operationQueues
+    - Map<String, List<WorkStation>> operationWorkStations
+    - int globalTime
+    - boolean usePriority
+    - addExecutionTime()
+    - addWaitingTime()
+    + void setupWorkStations()
+    + void setupQueues()
+    + boolean runSimulation()
+    + int getTotalProductionTime()
+    + Map<String, List<Entry<String, Integer>>> getFlowDependencies()
+}
+
+class SimulatorController {
+    - Simulator simulator
+    + boolean startSimulator(boolean usePriority)
+    + int getTotalProductionTime()
+}
+
+class SimulatorUI {
+    - SimulatorController controller
+    + void run()
+    + boolean askPriorityMode()
+    + void startController(boolean usePriority)
+}
+
+class Article {
+    - int id
+    - Priority priority
+    - List<String> operations
+    - int currentOperationIndex
+    + String getNextOperation()
+    + void moveToNextOperation()
+}
+
+class WorkStation {
+    - String workstationID
+    - String operation
+    - int processingTime
+    - int availableAt
+    - int totalProductionTime
+    + boolean isAvailable(int currentTime)
+    + void processArticle(Article article, int currentTime)
+}
+
+SimulatorController --> Simulator : manages >
+SimulatorUI --> SimulatorController : interacts >
+Simulator --> Article : processes >
+Simulator --> WorkStation : uses >
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+
+
+
+    class CSVLoader {
+        - List<Article> articles
+        - List<WorkStation> workstations
+        + void mapArticles(String filePath)
+        + void mapWorkstations(String filePath)
+        + List<Article> getArticles()
+        + List<WorkStation> getWorkstations()
+    }
+
+    class Article {
+        - int itemId
+        - Priority priority
+        - List<String> operations
+        + Article(int itemId, Priority priority, List<String> operations)
+    }
+
+    class WorkStation {
+        - String workstationId
+        - String operationName
+        - int time
+        + WorkStation(String workstationId, String operationName, int time)
+    }
+
+    class Priority {
+        + HIGH
+        + MEDIUM
+        + LOW
+    }
+
+
+
+CSVLoader --* Article : "contains"
+CSVLoader --* WorkStation : "contains"
+
+@enduml

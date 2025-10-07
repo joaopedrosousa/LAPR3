@@ -1,0 +1,64 @@
+CREATE OR REPLACE FUNCTION GetReservedMaterialsAndComponents(filter_date DATE)
+RETURN SYS_REFCURSOR
+IS
+    cursorReserved SYS_REFCURSOR;
+    num_records NUMBER;
+BEGIN
+    -- Check if the Reserved table has any records
+    SELECT COUNT(*)
+    INTO num_records
+    FROM Reserved;
+
+    IF num_records = 0 THEN
+        RAISE_APPLICATION_ERROR(-20011, 'No records found in Reserved table.');
+    END IF;
+
+    -- Open the cursor for the query
+    OPEN cursorReserved FOR
+        SELECT
+            r.Part_ID AS BuyPartID,
+            SUM(r.quantity) AS Quantity,
+            o.FKSupplier_ID AS SupplierID
+        FROM
+            Reserved r
+        JOIN BuyPart b ON r.Part_ID = b.Part_ID
+        JOIN Offer o ON b.Part_ID = o.FKPart_ID
+        WHERE
+            o.EndDate IS NULL OR o.EndDate >= filter_date
+        GROUP BY
+            r.Part_ID, o.FKSupplier_ID;
+
+    RETURN cursorReserved;
+END;
+
+
+-- teste
+DECLARE
+    cursorReserved SYS_REFCURSOR;
+    v_BuyPartID Reserved.Part_ID%TYPE;
+    v_Quantity Reserved.Quantity%TYPE;
+    v_SupplierID Offer.FKSupplier_ID%TYPE;
+BEGIN
+    -- Chama a função e obtém o cursor com uma data específica
+    cursorReserved := GetReservedMaterialsAndComponents(TO_DATE('2024-12-22', 'YYYY-MM-DD'));
+
+    -- Itera sobre o cursor e exibe os resultados
+    LOOP
+        FETCH cursorReserved INTO v_BuyPartID, v_Quantity, v_SupplierID;
+        EXIT WHEN cursorReserved%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE('BuyPartID: ' || v_BuyPartID ||
+                             ', Quantity: ' || v_Quantity ||
+                             ', SupplierID: ' || v_SupplierID);
+    END LOOP;
+
+    -- Fecha o cursor
+    CLOSE cursorReserved;
+EXCEPTION
+    WHEN OTHERS THEN
+        IF cursorReserved%ISOPEN THEN
+            CLOSE cursorReserved;
+        END IF;
+        RAISE;
+END;
+/

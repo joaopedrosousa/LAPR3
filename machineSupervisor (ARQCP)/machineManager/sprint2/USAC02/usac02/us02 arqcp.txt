@@ -1,0 +1,83 @@
+us02 arqcp
+
+#main em c
+
+int main() {
+    int value = 26;  // 0b11010
+    char bits[6];    // Array de 6 posições para armazenar os bits e o caractere nulo final
+    int res = get_number_binary(value, bits);
+
+    printf("%d: %c, %c, %c, %c, %c\n", res, bits[4], bits[3], bits[2], bits[1], bits[0]);  // Imprime os bits na ordem
+    // Esperado: 1: 1,1,0,1,0
+
+    return 0;
+}
+
+
+################################################################
+
+.section .data
+error_message:
+    .asciz "Error: number out of range.\n"  
+
+.section .text
+.globl get_number_binary
+.globl _start
+
+get_number_binary:
+
+    # Prólogo: salva o ponteiro da base da pilha e configura um novo quadro de pilha
+    push %rbp                # Salva o valor antigo de rbp na pilha
+    mov %rsp, %rbp           # Atualiza o rbp para o valor atual do rsp
+
+    cmp $0, %rdi              # Compara n com 0
+    jl out_of_range           # Se n < 0, pula para out_of_range
+    cmp $31, %rdi             # Compara n com 31
+    jg out_of_range           # Se n > 31, pula para out_of_range
+
+    # Converte o número para binário e armazena em 'bits'
+    mov $4, %rcx              # Define o contador para 5 bits (de 4 a 0)
+
+convert_loop:
+    mov %rdi, %rax            # Copia o valor de n para rax
+    and $1, %rax              # Extrai o bit menos significativo
+    add $'0', %rax            # Converte para caractere ASCII ('0' ou '1')
+    mov %al, (%rsi, %rcx)     # Armazena o caractere no array bits
+    shr $1, %rdi              # Desloca n uma posição à direita
+    loop convert_loop         # Decrementa %rcx e repete o loop se não for zero
+
+    # Define o final da string com o caractere nulo
+    movb $0, 5(%rsi)          # Coloca '\0' no final de bits
+    mov $1, %rax              # Retorna 1 (sucesso)
+
+   # Epílogo: restaura o ponteiro da base da pilha e retorna
+    mov %rbp, %rsp           # Restaura o valor antigo de rsp
+    pop %rbp                 # Restaura o valor antigo de rbp
+    ret
+
+out_of_range:
+    mov $0, %rax              # Retorna 0 (erro)
+    ret
+
+
+################################################################
+
+
+# Função de teste no ponto de entrada (_start)
+_start:
+    mov $26, %rdi             # Define o valor 26 (0b11010)
+    lea bits(%rip), %rsi      # Ponteiro para o array bits
+    call get_number_binary    # Chama get_number_binary
+    mov %rax, %rbx            # Armazena o resultado de retorno em rbx
+
+    # Saída formatada (simplificada para um ambiente Assembly puro)
+    # Em um programa real, usaríamos uma chamada de sistema para imprimir
+
+    # Finaliza o programa (sys_exit)
+    mov $60, %rax             # Número da syscall para 'exit'
+    xor %rdi, %rdi            # Código de saída 0
+    syscall
+
+.section .bss
+bits:
+    .space 6                  # Espaço para armazenar 5 bits + caractere nulo

@@ -1,0 +1,34 @@
+@startuml
+
+class Simulator {
+    + runSimulation()
+    + createOperationQueues()
+    + processItems()
+    + findFastestMachine(operation)
+    + enqueueNextOperation(item, nextOperation)
+}
+
+interface Queue {
+    + enqueue(item)
+    + dequeue()
+    + isEmpty(): boolean
+}
+
+class Machine {
+    + getOperationName(): String
+}
+
+class Product {
+    + getNextOperation(): String
+}
+
+class ManufacturingOperation {
+    + operationName: String
+}
+
+Simulator "1" -- "0..*" Queue : uses >
+Simulator "1" -- "0..*" Machine : manages >
+Simulator "1" -- "0..*" Product : processes >
+Product "1" -- "0..*" ManufacturingOperation : has >
+
+@enduml

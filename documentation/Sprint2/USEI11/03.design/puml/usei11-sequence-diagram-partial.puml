@@ -1,0 +1,45 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - Prioritize Quality Checks (Heap Priority Queue)
+
+autonumber
+
+actor "User" as User
+participant ":System" as System
+participant ":PriorityQueue" as PriorityQueue
+participant ":QualityCheck" as QualityCheck
+
+activate User
+
+    User -> System : request to prioritize quality checks
+        activate System
+
+    System -> System : fetch quality checks
+    loop for each quality check
+        System -> QualityCheck : get position in production process
+            activate QualityCheck
+        QualityCheck --> System : return position
+            deactivate QualityCheck
+
+        System -> PriorityQueue : add QualityCheck(position, operations)
+            activate PriorityQueue
+        PriorityQueue --> System : confirm addition
+            deactivate PriorityQueue
+    end
+
+    System --> User : confirm prioritization success
+        deactivate System
+
+    User -> System : request next quality check
+        activate System
+        System -> PriorityQueue : retrieve highest priority QualityCheck
+            activate PriorityQueue
+        PriorityQueue --> System : return QualityCheck instance
+            deactivate PriorityQueue
+        System --> User : return highest priority QualityCheck
+        deactivate System
+
+@enduml

@@ -1,0 +1,41 @@
+CREATE OR REPLACE TRIGGER trg_check_circular_reference
+BEFORE INSERT OR UPDATE ON Op_Input
+FOR EACH ROW
+DECLARE
+    v_output_product Product.Product_ID%TYPE;
+BEGIN
+    -- Obtém o produto de saída da operação da tabela Operation
+    SELECT o.Product_ID
+    INTO v_output_product
+    FROM Operation o
+    WHERE o.Operation_ID = :NEW.FKOperation_ID;
+
+    -- Verifica se o produto de entrada é o mesmo que o produto de saída
+    IF v_output_product = :NEW.FKpart_ID THEN
+        RAISE_APPLICATION_ERROR(-20012, 'A product cannot be input in its own BOO.');
+    END IF;
+END;
+/
+
+
+-- Criação de uma operação de exemplo
+INSERT INTO Operation (Operation_ID, FKOperationType_ID, nextOperation_ID, Product_ID, OutputPart_ID, Outputquantity, ExpectedTime, unit)
+VALUES ('9999', '5647', NULL, 'AS12945S22', 'AS12945S22', '1', '240', 'unit');
+
+-- Tentativa de inserção que deve falhar devido ao trigger
+INSERT INTO Op_Input (FKpart_ID, FKOperation_ID, quantity, unit)
+VALUES ('AS12945S22', '9999', '1', 'unit');
+
+-- Tentativa de inserção válida com um produto diferente
+INSERT INTO Op_Input (FKpart_ID, FKOperation_ID, quantity, unit)
+VALUES ('PN52384R50', '9999', '5', 'unit');
+
+-- Tentativa de atualização que deve falhar devido ao trigger
+UPDATE Op_Input
+SET FKpart_ID = 'AS12945S22'
+WHERE FKOperation_ID = '9999' AND FKpart_ID = 'PN52384R50';
+
+-- Tentativa de atualização com um produto diferente que deve ser permitida
+UPDATE Op_Input
+SET FKpart_ID = 'PN52384R50'
+WHERE FKOperation_ID = '9999' AND FKpart_ID = 'PN18324C21';

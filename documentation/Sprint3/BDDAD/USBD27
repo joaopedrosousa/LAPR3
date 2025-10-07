@@ -1,0 +1,74 @@
+CREATE OR REPLACE FUNCTION ReserveMaterialsForOrder(p_Order_ID IN NUMBER)
+RETURN VARCHAR2
+IS
+    v_cursor SYS_REFCURSOR;
+    v_Part_ID BuyPart.Part_ID%TYPE;
+    v_TotalQuantityNeeded Reserved.quantity%TYPE;
+    v_QuantityInStock BuyPart.Stock%TYPE;
+    v_StockStatus VARCHAR2(20);
+    insufficient_parts VARCHAR2(4000) := '';
+BEGIN
+
+    -- Verificar estoque
+    v_cursor := CheckOrderStock(p_Order_ID);
+
+    -- Coletar partes insuficientes
+    LOOP
+        FETCH v_cursor INTO
+            v_Part_ID,
+            v_TotalQuantityNeeded,
+            v_QuantityInStock,
+            v_StockStatus;
+
+        EXIT WHEN v_cursor%NOTFOUND;
+
+        IF v_StockStatus = 'Insufficient' THEN
+            insufficient_parts := insufficient_parts || v_Part_ID || ' (Needed: ' || v_TotalQuantityNeeded || ', In Stock: ' || NVL(v_QuantityInStock, 0) || '); ';
+        END IF;
+    END LOOP;
+
+
+    CLOSE v_cursor;
+
+    -- Falha se houver partes insuficientes
+    IF insufficient_parts IS NOT NULL THEN
+        RETURN 'Reservation failed: insufficient stock for the following parts: ' || insufficient_parts;
+    END IF;
+
+    -- Criar reservas
+    FOR material IN (
+        SELECT
+            r.Part_ID,
+            r.FKOrder_ID,
+            r.FKProduct_ID,
+            r.quantity
+        FROM
+            Reserved r
+        WHERE
+            r.FKOrder_ID = p_Order_ID
+    )
+    LOOP
+        BEGIN
+            INSERT INTO Reserved (Part_ID, FKOrder_ID, FKProduct_ID, quantity)
+            VALUES (material.Part_ID, material.FKOrder_ID, material.FKProduct_ID, material.quantity);
+        EXCEPTION
+            WHEN DUP_VAL_ON_INDEX THEN
+                NULL; -- Ignorar duplicatas
+        END;
+    END LOOP;
+
+    RETURN 'Reservation successful for Order ID: ' || p_Order_ID;
+END;
+/
+
+
+
+-- teste
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(ReserveMaterialsForOrder(1));
+END;
+/
+UPDATE BuyPart
+SET Stock = 300
+WHERE Part_ID = 'PN94561L67';
+COMMIT;

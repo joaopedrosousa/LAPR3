@@ -1,0 +1,38 @@
+@startuml
+
+participant TimeCalculator
+participant WorkStation
+participant Article
+
+autonumber 1
+-> TimeCalculator: printTotalOperationTimes()
+
+autonumber 1.1
+
+activate TimeCalculator
+    TimeCalculator -> TimeCalculator: Check if workStations is empty
+    activate TimeCalculator
+
+    alt Workstations available
+        loop For each workstation in workStations
+            TimeCalculator -> WorkStation : getOperation()
+                activate WorkStation
+                    WorkStation -> TimeCalculator : operationName
+                deactivate WorkStation
+
+            TimeCalculator -> WorkStation : getProcessingTime()
+                activate WorkStation
+                    WorkStation -> TimeCalculator : processingTime
+                deactivate WorkStation
+
+            TimeCalculator -> TimeCalculator: Add time to operationTimeMap
+        end
+
+        TimeCalculator -> TimeCalculator: Print total times for each operation
+
+    else No workstations available
+        TimeCalculator -> TimeCalculator: Print "No workstations available"
+    end
+
+deactivate TimeCalculator
+@enduml

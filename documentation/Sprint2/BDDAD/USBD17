@@ -1,0 +1,81 @@
+-- Registar pedidos, associando clientes ativos a produtos em produção.
+
+CREATE OR REPLACE FUNCTION register_order(
+    p_client_ID IN VARCHAR2,
+    p_product_ID IN VARCHAR2,
+    p_order_date IN DATE,
+    p_delivery_date IN DATE,
+    p_location IN VARCHAR2
+) RETURN VARCHAR IS
+    v_order_ID VARCHAR2(255);
+    v_client_status VARCHAR2(255);
+    v_product_exists INT(19);
+    v_client_exists INT(19);
+BEGIN
+    -- Check if the client exists
+    SELECT COUNT(*) INTO v_client_exists
+    FROM Client
+    WHERE client_ID = p_client_ID;
+    
+    IF v_client_exists = 0 THEN
+        RAISE_APPLICATION_ERROR(-20007, 'Error: Client ID does not exist');
+    END IF;
+
+    -- Check if the client is active
+    SELECT statusClient INTO v_client_status
+    FROM Client
+    WHERE client_ID = p_client_ID;
+
+    IF v_client_status != 'ativo' THEN
+        RAISE_APPLICATION_ERROR(-20008, 'Error: Client is not active');
+    END IF;
+
+    -- Check if the product exists in the current line-up
+    SELECT COUNT(*) INTO v_product_exists
+    FROM Product
+    WHERE product_ID = p_product_ID;
+
+    IF v_product_exists = 0 THEN
+        RAISE_APPLICATION_ERROR(-20009, 'Error: Product not found in the current line-up');
+    END IF;
+
+    -- Insert the order into the Order table
+    INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID)
+    VALUES (p_order_date, p_delivery_date, p_location, 'Pending', p_client_ID)
+    RETURNING order_ID INTO v_order_ID;
+
+    -- Return the Order ID
+    RETURN 'Order created successfully with Order ID: ' || v_order_ID;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE_APPLICATION_ERROR(-20003, 'Unexpected error occurred: ' || SQLERRM);
+END;
+
+-----------------------------------------------------------------
+
+-- Test for client does not exist
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(register_order('999', 'AS12945S22', TO_DATE('25/11/2024', 'DD/MM/YYYY'), TO_DATE('26/11/2024', 'DD/MM/YYYY'), 'Lisboa'));
+END;
+
+-- Test for inactive client
+UPDATE Client SET statusClient = 'inactive' WHERE client_ID = '456';  -- Update the status to inactive
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(register_order('456', 'AS12945S22', TO_DATE('25/11/2024', 'DD/MM/YYYY'), TO_DATE('26/11/2024', 'DD/MM/YYYY'), 'Lisboa'));
+END;
+
+-- Reset the client back to active status after test
+UPDATE Client SET statusClient = 'ativo' WHERE client_ID = '456';  -- Set the status back to active
+
+
+-- Test for product not in line-up
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(register_order('785', 'NONEXISTENT_PRODUCT', TO_DATE('25/11/2024', 'DD/MM/YYYY'), TO_DATE('26/11/2024', 'DD/MM/YYYY'), 'Lisboa'));
+END;
+
+-- Test for successful order creation
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(register_order('785', 'AS12945S22', TO_DATE('25/11/2024', 'DD/MM/YYYY'), TO_DATE('26/11/2024', 'DD/MM/YYYY'), 'Lisboa'));
+END;
+

@@ -1,0 +1,64 @@
+Inicializando sensores...
+
+Temperatura inicial: 25.30 ºC
+Humidade inicial: 61.00 %
+Nível inicial de gás: 200 (valor analógico)
+
+Humidade atual: 61.00% Temperatura atual: 25.30 ºC Nível atual de gás: 210
+Humidade atual: 62.00% Temperatura atual: 25.30 ºC Nível atual de gás: 215
+Humidade atual: 65.00% Temperatura atual: 25.30 ºC Nível atual de gás: 230
+Humidade atual: 73.00% Temperatura atual: 25.30 ºC Nível atual de gás: 250
+
+Green LED On
+
+Humidade atual: 74.00% Temperatura atual: 26.20 ºC Nível atual de gás: 270
+Humidade atual: 74.00% Temperatura atual: 26.30 ºC Nível atual de gás: 280
+Humidade atual: 74.00% Temperatura atual: 26.70 ºC Nível atual de gás: 300
+Humidade atual: 73.00% Temperatura atual: 26.70 ºC Nível atual de gás: 350
+Humidade atual: 73.00% Temperatura atual: 27.10 ºC Nível atual de gás: 400
+Humidade atual: 63.00% Temperatura atual: 28.90 ºC Nível atual de gás: 450
+
+Green LED Off
+
+Humidade atual: 54.00% Temperatura atual: 29.80 ºC Nível atual de gás: 500
+Humidade atual: 49.00% Temperatura atual: 30.80 ºC Nível atual de gás: 550
+
+Red LED On
+
+Humidade atual: 47.00% Temperatura atual: 31.30 ºC Nível atual de gás: 600
+Humidade atual: 45.00% Temperatura atual: 31.30 ºC Nível atual de gás: 650
+Humidade atual: 47.00% Temperatura atual: 31.80 ºC Nível atual de gás: 680
+Humidade atual: 45.00% Temperatura atual: 30.20 ºC Nível atual de gás: 700
+
+Nível de gás excedeu o limite.
+Ventiladores ativados por 10 segundos.
+
+Humidade atual: 48.00% Temperatura atual: 28.50 ºC Nível atual de gás: 690
+Humidade atual: 52.00% Temperatura atual: 27.10 ºC Nível atual de gás: 670
+Humidade atual: 59.00% Temperatura atual: 25.80 ºC Nível atual de gás: 600
+Humidade atual: 81.00% Temperatura atual: 25.80 ºC Nível atual de gás: 500
+
+Green LED On
+
+Humidade atual: 81.00% Temperatura atual: 26.70 ºC Nível atual de gás: 450
+Humidade atual: 83.00% Temperatura atual: 27.10 ºC Nível atual de gás: 400
+Humidade atual: 70.00% Temperatura atual: 27.10 ºC Nível atual de gás: 350
+Humidade atual: 62.00% Temperatura atual: 26.20 ºC Nível atual de gás: 300
+
+Green LED Off
+
+Humidade atual: 68.00% Temperatura atual: 25.30 ºC Nível atual de gás: 280
+
+Green LED On
+
+Humidade atual: 65.00% Temperatura atual: 24.80 ºC Nível atual de gás: 260
+
+Green LED Off
+
+Humidade atual: 66.00% Temperatura atual: 24.50 ºC Nível atual de gás: 240
+Humidade atual: 67.00% Temperatura atual: 24.10 ºC Nível atual de gás: 220
+
+Green LED On
+
+Humidade atual: 67.00% Temperatura atual: 24.10 ºC Nível atual de gás: 210
+Humidade atual: 68.00% Temperatura atual: 24.10 ºC Nível atual de gás: 200

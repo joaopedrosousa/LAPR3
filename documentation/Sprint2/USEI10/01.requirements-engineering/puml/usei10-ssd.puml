@@ -1,0 +1,29 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - User Story USEI10
+
+autonumber
+
+actor "prodPlanSimulator \n(PPS)" as PPS
+participant ":System" as System
+
+activate PPS
+
+    PPS -> System : requests to track and organize materials \n by quantity.
+    activate System
+
+        System -> System : traverse the production tree to \n retrieve all material quantities.
+        System -> System : store materials in a Binary Search Tree (BST) \n sorted by quantity.
+
+        PPS -> System : requests materials in increasing or \n decreasing order.
+        System -> System : perform in-order or reverse in-order traversal \n of the BST.
+
+        System --> PPS : presents the materials sorted by quantity.
+    deactivate System
+
+deactivate PPS
+
+@enduml

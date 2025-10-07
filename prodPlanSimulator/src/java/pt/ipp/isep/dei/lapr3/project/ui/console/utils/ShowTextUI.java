@@ -1,0 +1,27 @@
+package pt.ipp.isep.dei.lapr3.project.ui.console.utils;
+
+/**
+ * The type Show text ui.
+ */
+public class ShowTextUI implements Runnable {
+
+    private String text;
+
+    /**
+     * Instantiates a new Show text ui.
+     *
+     * @param text the text
+     */
+    public ShowTextUI(String text) {
+//        if (StringUtils.isBlank(text))
+//            throw new IllegalArgumentException("ShowTextUI does not support null or empty text");
+
+        this.text = text;
+    }
+
+    public void run() {
+        System.out.println("\n");
+        System.out.println(this.text);
+        System.out.println("\n");
+    }
+}

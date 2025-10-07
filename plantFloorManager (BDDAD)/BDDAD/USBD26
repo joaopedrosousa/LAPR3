@@ -1,0 +1,58 @@
+CREATE OR REPLACE FUNCTION CheckOrderStock(p_Order_ID IN NUMBER)
+RETURN SYS_REFCURSOR
+IS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+    OPEN v_cursor FOR
+        SELECT 
+            r.Part_ID,                       
+            r.quantity AS QuantityNeeded,    
+            b.Stock AS QuantityInStock,      
+            CASE
+                WHEN b.Stock >= r.quantity THEN 'Sufficient'
+                ELSE 'Insufficient'
+            END AS StockStatus              
+        FROM 
+            Reserved r
+        LEFT JOIN 
+            BuyPart b ON r.Part_ID = b.Part_ID
+        WHERE 
+            r.FKOrder_ID = p_Order_ID;      
+
+    RETURN v_cursor;
+END;
+/
+
+
+-- teste  
+DECLARE
+    v_cursor SYS_REFCURSOR;
+    v_Part_ID BuyPart.Part_ID%TYPE;
+    v_TotalQuantityNeeded Reserved.quantity%TYPE;
+    v_QuantityInStock BuyPart.Stock%TYPE;
+    v_StockStatus VARCHAR2(20);
+BEGIN
+  
+    v_cursor := CheckOrderStock(1);
+
+ 
+    LOOP
+        FETCH v_cursor INTO 
+            v_Part_ID,
+            v_TotalQuantityNeeded,
+            v_QuantityInStock,
+            v_StockStatus;
+
+        EXIT WHEN v_cursor%NOTFOUND;
+
+        -- Exibir os resultados
+        DBMS_OUTPUT.PUT_LINE('Part ID: ' || v_Part_ID || 
+                             ', Total Quantity Needed: ' || v_TotalQuantityNeeded || 
+                             ', Quantity In Stock: ' || NVL(v_QuantityInStock, 0) || 
+                             ', Stock Status: ' || v_StockStatus);
+    END LOOP;
+
+    -- Fechar o cursor
+    CLOSE v_cursor;
+END;
+/

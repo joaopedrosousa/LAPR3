@@ -1,0 +1,68 @@
+CREATE OR REPLACE FUNCTION GetProductOperations(p_Product_ID IN VARCHAR2)
+RETURN SYS_REFCURSOR
+IS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+    OPEN v_cursor FOR
+        WITH ProductHierarchy(Product_ID) AS (
+            -- Base case: Produto inicial
+            SELECT Product_ID
+            FROM Product
+            WHERE Product_ID = p_Product_ID
+
+            UNION ALL
+
+            -- Recursive case: Subprodutos feitos na fábrica
+            SELECT o.OutputPart_ID AS Product_ID
+            FROM ProductHierarchy ph
+            JOIN Operation o ON ph.Product_ID = o.Product_ID
+            WHERE o.OutputPart_ID IN (SELECT Product_ID FROM Product)
+        )
+        SELECT
+            o.Operation_ID,
+            o.FKoperationType_ID,
+            o.nextOperation_ID,
+            o.Product_ID,
+            o.OutputPart_ID,
+            o.Outputquantity,
+            o.ExpectedTime,
+            o.unit,
+            ii.FKpart_ID AS InputPart_ID,
+            ii.quantity AS InputQuantity,
+            ii.unit AS InputUnit
+        FROM
+            Operation o
+            LEFT JOIN Op_Input ii ON o.Operation_ID = ii.FKOperation_ID
+        WHERE
+            o.Product_ID IN (SELECT Product_ID FROM ProductHierarchy);
+
+    RETURN v_cursor;
+END;
+/
+
+
+-- teste
+DECLARE
+    v_ops SYS_REFCURSOR;
+    v_operation RECORD;
+BEGIN
+    -- Chame a função com um Product_ID existente
+    v_ops := GetProductOperations('PRODUCT123');
+
+    -- Itere sobre os resultados
+    LOOP
+        FETCH v_ops INTO v_operation;
+        EXIT WHEN v_ops%NOTFOUND;
+        DBMS_OUTPUT.PUT_LINE('Operation ID: ' || v_operation.Operation_ID ||
+                             ', Product ID: ' || v_operation.Product_ID ||
+                             ', Expected Time: ' || v_operation.ExpectedTime ||
+                             ', Input Part ID: ' || v_operation.InputPart_ID ||
+                             ', Input Quantity: ' || v_operation.InputQuantity);
+    END LOOP;
+
+    -- Feche o cursor
+    CLOSE v_ops;
+END;
+/
+
+

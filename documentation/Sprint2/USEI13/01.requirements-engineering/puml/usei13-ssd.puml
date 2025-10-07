@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - User Story USEI13
+
+autonumber
+
+actor "prodPlanSimulator \n(PPS)" as PPS
+participant ":System" as System
+
+activate PPS
+
+    PPS -> System : requests to calculate total materials \n and operational times for production.
+    activate System
+
+        System -> System : recursively traverse the \n production tree.
+        System -> System : calculate material quantities.
+        System -> System : calculate operational times.
+
+        System --> PPS : presents the total materials and \n operational times to the user.
+    deactivate System
+
+deactivate PPS
+
+@enduml

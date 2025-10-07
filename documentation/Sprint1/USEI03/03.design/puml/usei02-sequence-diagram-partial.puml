@@ -1,0 +1,45 @@
+@startuml
+
+
+participant Simulator
+participant Queue <<interface>>
+participant Machine
+participant Product
+participant ManufactoringOperation
+
+autonumber 1
+-> Simulator: runSimulation()
+
+autonumber 1.1
+
+activate Simulator
+    Simulator -> Simulator: createOperationQueues()
+        activate Simulator
+            loop For each machine in the machine list
+                Simulator -> Machine : getOperationName()
+                    activate Machine
+                        Machine -> Simulator : operationName
+                    deactivate Machine
+            end
+
+
+            loop For each item in the product list
+                Simulator -> Product : getNextOperation()
+                activate Product
+                    Product -> Simulator : nextOperation
+                deactivate Product
+            end
+
+
+        deactivate Simulator
+        Simulator -> Simulator : processItems()
+        activate Simulator
+            loop For each entry in the entries map
+                Simulator -> Simulator : findFastestMachine(operation)
+                Simulator -> Simulator  : enqueueNextOperation(item, nextOperation)
+            end
+        deactivate Simulator
+
+<-- Simulator
+deactivate Simulator
+@enduml

@@ -1,0 +1,47 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - Import Articles and Workstations
+
+autonumber
+
+actor "User" as User
+participant ":CSVLoader" as CSVLoader
+participant ":Article" as Article
+participant ":WorkStation" as WorkStation
+
+activate User
+
+    User -> CSVLoader : request to import articles from file
+        activate CSVLoader
+
+    CSVLoader -> CSVLoader : read CSV file
+    CSVLoader -> CSVLoader : process lines
+    CSVLoader -> Article : create new Article(itemId, priority, operations)
+        activate Article
+    Article --> CSVLoader : return Article instance
+        deactivate Article
+
+    CSVLoader -> CSVLoader : add Article to articles list
+
+    CSVLoader --> User : confirm articles import success
+        deactivate CSVLoader
+
+    User -> CSVLoader : request to import workstations from file
+        activate CSVLoader
+
+    CSVLoader -> CSVLoader : read CSV file
+    CSVLoader -> CSVLoader : process lines
+    CSVLoader -> WorkStation : create new WorkStation(workstationId, operationName, time)
+        activate WorkStation
+    WorkStation --> CSVLoader : return WorkStation instance
+        deactivate WorkStation
+
+    CSVLoader -> CSVLoader : add WorkStation to workstations list
+
+    CSVLoader --> User : confirm workstations import success
+        deactivate CSVLoader
+
+@enduml

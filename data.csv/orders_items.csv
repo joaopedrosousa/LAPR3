@@ -1,0 +1,14 @@
+item_id;priority;name_oper1;name_oper2;name_oper3;name_oper4;name_oper5;name_oper6
+1294522;NORMAL;Disc cutting;Initial pot base pressing;Final pot base pressing;Final pan base pressing
+1294520;NORMAL;Disc cutting;Final pan base pressing
+1294522;HIGH;Lid pressing;Initial pan base pressing;Final pan base pressing
+1294517;HIGH;Disc cutting;Initial pot base pressing;Final pot base pressing;Lid pressing;Initial pan base pressing;Final pan base pressing
+1294522;LOW;Disc cutting;Lid pressing;Initial pan base pressing;Final pan base pressing
+1294520;LOW;Disc cuttingFinal pot base pressing;Lid pressing;Initial pan base pressing;Final pan base pressing
+1294520;LOW;Disc cutting;Initial pot base pressing;
+1294522;LOW;Disc cutting;Initial pan base pressing;Final pan base pressing
+1294517;LOW;Disc cutting;Initial pot base pressing;Final pot base pressing;Lid pressing;Initial pan base pressing;Final pan base pressing
+1294522;HIGH;Disc cutting;Initial pot base pressing;Final pot base pressing
+1294517;HIGH;Disc cutting;Initial pot base pressing;Final pot base pressing;Lid pressing;
+1294517;HIGH;Disc cutting;Initial pot base pressing;Initial pan base pressing;Final pan base pressing
+1294522;NORMAL;Disc cutting;Initial pot base pressing;

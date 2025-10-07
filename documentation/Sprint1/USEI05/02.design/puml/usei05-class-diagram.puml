@@ -1,0 +1,29 @@
+@startuml
+
+class TimePercentage {
+    + printWorkstationOperationTimesWithPercentages()
+}
+
+class CSVLoader {
+    + getWorkstations(): List<WorkStation>
+}
+
+class WorkStation {
+    + getWorkstationID(): String
+    + getOperation(): String
+    + getProcessingTime(): int
+}
+
+class WorkstationOperationData {
+    + getWorkstationId(): String
+    + getOperationTime(): int
+    + getPercentageOfOperationTime(): double
+    + getTotalOperationTime(): int
+    + getOperationName(): String
+}
+
+TimePercentage "1" -- "1" CSVLoader : uses >
+TimePercentage "1" -- "0..*" WorkstationOperationData : creates >
+CSVLoader "1" -- "0..*" WorkStation : loads >
+
+@enduml

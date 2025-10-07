@@ -1,0 +1,30 @@
+@startuml
+actor User
+participant "SimulatorUI" as UI
+participant "SimulatorController" as Controller
+participant "Simulator" as Sim
+
+User -> UI: Start simulation
+activate UI
+UI -> UI: Ask if user wants priority mode
+UI -> User: "run in priority mode? (yes/no)"
+deactivate UI
+User -> UI: "no"
+activate UI
+UI -> Controller: startSimulator(usePriority = true)
+activate Controller
+Controller -> Sim: new Simulator(items, workStations, usePriority)
+activate Sim
+Sim -> Sim: Setup workstations
+Sim -> Sim: Setup queues
+loop While items are processed
+    Sim -> Sim: Process articles
+end
+Sim -> Controller: Return simulation result
+deactivate Sim
+Controller -> UI: Return operation status
+deactivate Controller
+UI -> User: "Simulation worked as expected!"
+UI -> User: "Total production time = X units of time."
+deactivate UI
+@enduml

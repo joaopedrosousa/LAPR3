@@ -1,0 +1,24 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - User Story USEI06
+
+autonumber
+
+actor "prodPlanSimulator \n(PPS)" as PPS
+participant ":System" as System
+
+activate PPS
+
+    PPS -> System :  requests to view the average execution and \n waiting times per operation.
+    activate System
+
+        System --> PPS : presents the results to the user.
+    deactivate System
+
+    deactivate System
+
+@enduml
+

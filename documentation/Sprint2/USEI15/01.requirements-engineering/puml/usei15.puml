@@ -1,0 +1,29 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - User Story USEI15
+
+autonumber
+
+actor "prodPlanSimulator \n(PPS)" as PPS
+participant ":System" as System
+
+activate PPS
+
+    PPS -> System : requests to organize components \n for production.
+    activate System
+
+        System -> System : extract the BOO tree \n from the production tree.
+        System -> System : store BOO tree operations in an AVL Tree \n using dependency levels.
+
+        PPS -> System : requests the sequence of operations \n for production.
+        System -> System : traverse the AVL Tree to retrieve \n operations in production order.
+
+        System --> PPS : presents the production sequence.
+    deactivate System
+
+deactivate PPS
+
+@enduml

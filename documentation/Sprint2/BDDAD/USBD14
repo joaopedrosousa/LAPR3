@@ -1,0 +1,104 @@
+-- Consultar e identificar quais produtos requerem o uso de todas as máquinas disponíveis na fábrica.
+
+CREATE OR REPLACE FUNCTION GetProductUsingAllMachines
+RETURN VARCHAR2
+AS
+    product_id VARCHAR2(255);
+BEGIN
+    SELECT p.Product_ID
+    INTO product_id
+    FROM Product p
+    JOIN Operation o ON p.Product_ID = o.FKProduct_ID
+    JOIN Operation_Workstation ow ON o.FKoperationTypeid = ow.FkoperationTypeid
+    JOIN Workstation_Type wt ON ow.FKtype = wt.type_station
+    GROUP BY p.Product_ID
+    HAVING COUNT(DISTINCT wt.type_station) = (SELECT COUNT(*) FROM Workstation_Type);
+
+    RETURN product_id;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RETURN 'No product uses all machines.';
+    WHEN OTHERS THEN
+        RAISE;
+END;
+/
+
+--------------------------------------
+
+DECLARE
+    result_product_id VARCHAR2(255);
+BEGIN
+    result_product_id := GetProductUsingAllMachines;
+
+    DBMS_OUTPUT.PUT_LINE('Result: ' || result_product_id);
+END;
+/
+
+
+
+
+INSERT INTO Product (Product_ID, name, description, FKfamily_ID)
+VALUES ('ALLMACH002', 'All Operations Product', 'Product utilizing all operations', 0);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (401, 5647, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (402, 5649, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (403, 5651, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (404, 5653, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (405, 5655, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (406, 5657, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (407, 5659, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (408, 5661, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (409, 5663, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (410, 5665, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (411, 5667, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (412, 5669, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (413, 5671, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (414, 5681, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (415, 5682, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (416, 5683, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (417, 5685, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation (Operation_id, FKoperationTypeid, FKProduct_ID, quantity, unit, nextOperation_id)
+VALUES (418, 5688, 'ALLMACH002', 1, 'unit', NULL);
+
+INSERT INTO Operation_Workstation (FkoperationTypeid, FKtype)
+VALUES (5671, 'G9273'); -- Associar a operação de Teflon painting a esta máquina
+
+INSERT INTO Operation_Workstation (FkoperationTypeid, FKtype)
+VALUES (5671, 'G9274'); -- Associar a operação de Teflon painting a esta máquina
+
+INSERT INTO Operation_Workstation (FkoperationTypeid, FKtype)
+VALUES (5688, 'K3676'); -- Associar a operação de Pan test and packaging a esta máquina

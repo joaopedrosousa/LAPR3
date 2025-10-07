@@ -1,0 +1,12 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2024.11.21 14:19:00 =~=~=~=~=~=~=~=~=~=~=~=
+Temperatura inicial: 23.80 ºC
+Humidade inicial: 65.00 %
+Humidade atual: 40.00% Temperatura atual: 34.70 ºC
+
+Red LED On
+
+Humidade atual: 36.00% Temperatura atual: 36.80 ºC
+Humidade atual: 28.00% Temperatura atual: 40.60 ºC
+Humidade atual: 24.00% Temperatura atual: 42.90 ºC
+Humidade atual: 20.00% Temperatura atual: 44.20 ºC
+Humidade atual: 17.00% Temperatura atual: 45.10 ºC

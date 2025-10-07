@@ -1,0 +1,76 @@
+-- Listar partes e subpartes de um produto
+
+CREATE OR REPLACE FUNCTION get_product_parts(p_product_id IN VARCHAR2) 
+RETURN SYS_REFCURSOR 
+IS
+    v_result SYS_REFCURSOR;
+BEGIN
+    OPEN v_result FOR
+    WITH product_parts (part_id, raw_material_id, product_id, quantity, lvl) AS (
+        -- Base case: Get direct parts from operations
+        SELECT 
+            p.part_ID,
+            p.Raw_MaterialRM_ID,
+            p.ProductProduct_ID,
+            oi.quantity,
+            1 as lvl
+        FROM Operation o
+        JOIN Op_Input oi ON o.Operation_id = oi.FKOperation__id
+        JOIN Part p ON oi.FKpart_ID = p.part_ID
+        WHERE o.FKProduct_ID = p_product_id
+        
+        UNION ALL
+        
+        -- Recursive case: Get parts from subproducts
+        SELECT 
+            p.part_ID,
+            p.Raw_MaterialRM_ID,
+            p.ProductProduct_ID,
+            pp.quantity * oi.quantity,
+            pp.lvl + 1
+        FROM product_parts pp
+        JOIN Part subp ON pp.raw_material_id = 'não definido' 
+            AND pp.product_id = subp.ProductProduct_ID
+        JOIN Operation o ON subp.ProductProduct_ID = o.FKProduct_ID
+        JOIN Op_Input oi ON o.Operation_id = oi.FKOperation__id
+        JOIN Part p ON oi.FKpart_ID = p.part_ID
+        WHERE pp.lvl < 10  -- Prevent infinite recursion
+    )
+    SELECT 
+        pp.part_id,
+        CASE 
+            WHEN pp.raw_material_id != 'não definido' THEN pp.raw_material_id
+            WHEN pp.product_id != 'não definido' THEN pp.product_id
+            ELSE 'Undefined'
+        END as component_name,
+        pp.quantity,
+        pp.lvl as depth_level
+    FROM product_parts pp
+    ORDER BY pp.lvl, component_name;
+    
+    RETURN v_result;
+END;
+/
+
+
+DECLARE
+    v_parts_cursor SYS_REFCURSOR;
+    v_part_id NUMBER;
+    v_component_name VARCHAR2(255);
+    v_quantity NUMBER;
+    v_depth_level NUMBER;
+BEGIN
+    -- Substitua 'AS12946S22' pelo ID do produto que deseja testar
+    v_parts_cursor := get_product_parts('AS12946S22');
+    
+    LOOP
+        FETCH v_parts_cursor INTO v_part_id, v_component_name, v_quantity, v_depth_level;
+        EXIT WHEN v_parts_cursor%NOTFOUND;
+        
+        -- Exibe o nome correto e a quantidade
+        DBMS_OUTPUT.PUT_LINE(v_component_name || ': ' || v_quantity);
+    END LOOP;
+    
+    CLOSE v_parts_cursor;
+END;
+/

@@ -1,0 +1,23 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - Execution Times Calculation
+
+autonumber
+
+actor "User" as User
+participant ":System" as System
+
+activate User
+
+     "User" -> System: Present a list of workstations with total time of operation, and percentages \n relative to the operation time and total execution time, sorted in ascending order \n of the percentage of execution time relative to the total time
+    activate System
+
+    System -> User : Provides the requested data
+    deactivate System
+
+deactivate User
+
+@enduml

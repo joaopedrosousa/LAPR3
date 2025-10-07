@@ -1,0 +1,68 @@
+-- Desativa clientes inativos, garantindo que apenas clientes sem pedidos pendentes sejam desativados.
+
+CREATE OR REPLACE FUNCTION DEACTIVATECUSTOMER
+           (p_client_ID IN Client.client_ID%type) 
+          RETURN  varchar2
+          IS
+              v_message varchar(500);
+              v_order_counter number;
+              v_client_exists Client.client_ID%TYPE;
+          BEGIN
+          select client_ID into v_client_exists
+          from Client
+          where client_ID = p_client_ID;
+            
+            select count(*)into v_order_counter from "Order" 
+            where "Order".FKclient_ID = p_client_ID 
+                and statusOrder = 'Pending';
+            
+            IF v_order_counter > 0 then
+                    RAISE_APPLICATION_ERROR(-20010, 'Customer cannot be deactivated because there are undelivered orders.');
+                    
+            ELSE
+                UPDATE Client set statusClient = 'inativo'
+                where client_ID = p_client_ID;
+                    
+                v_message := 'Custumer with ID: ' || p_client_ID || ' has been deactivated with success.';
+               return v_message;
+               end IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(-20011, 'Customer with ID ' || p_client_ID || ' does not exist.');
+END DEACTIVATECUSTOMER;
+/           
+
+
+
+--------------------------------------------------------------------------------
+
+-- Customer cannot be deactivated
+DECLARE
+    v_result VARCHAR2(500);
+BEGIN
+    v_result := DEACTIVATECUSTOMER(456);
+    DBMS_OUTPUT.PUT_LINE(v_result);
+END;
+/
+-- alterar a order do client 456 para done para poder desativar
+update "Order" set statusOrder = 'Done' Where FKclient_ID = '456'; 
+
+-- Customer can be deactivated
+DECLARE
+    v_result VARCHAR2(500);
+BEGIN
+    v_result := DEACTIVATECUSTOMER(456);
+    DBMS_OUTPUT.PUT_LINE(v_result);
+END;
+/
+
+select * from Client;
+
+-- Customer doesnt exist
+DECLARE
+    v_result VARCHAR2(500);
+BEGIN
+    v_result := DEACTIVATECUSTOMER(1000);
+    DBMS_OUTPUT.PUT_LINE(v_result);
+END;
+/

@@ -1,0 +1,84 @@
+    package pt.ipp.isep.dei.lapr3.project.domain;
+
+    import java.util.ArrayList;
+    import java.util.Collections;
+    import java.util.List;
+    import java.util.Objects;
+
+    /**
+     * The type Project scheduler.
+     */
+    public class ProjectScheduler {
+
+        private List<Activity> activities;
+        private int projectDuration;
+
+    /**
+     * Identify critical path.
+     * Complexidade: O(n)
+     */
+    public void identifyCriticalPath() {
+        if (activities.isEmpty()) {
+            System.out.println("No activities to process.");
+            return;
+        }
+
+        calculateTimes();// O(n)
+
+        List<List<Activity>> criticalPaths = findCriticalPaths();// O(n)
+
+        System.out.println("\n╔═══════════════════════════════════════════════════════════════════════════╗");
+        System.out.println("║                         CRITICAL PATH ANALYSIS                            ║");
+        System.out.println("╚═══════════════════════════════════════════════════════════════════════════╝");
+
+        int pathIndex = 1;
+        for (List<Activity> path : criticalPaths) {// O(n)
+            System.out.printf("Critical Path #%d:%n", pathIndex++);
+            System.out.println("╔═══════════════════════════════════════════════════════════════════════════╗");
+            for (Activity activity : path) {// O(n)
+                System.out.printf("║ %-8s %-25s                                        ║%n",
+                        activity.getId(),
+                        activity.getDescription().length() > 25 ? activity.getDescription().substring(0, 22) + "..." : activity.getDescription());
+            }
+            System.out.println("╚═══════════════════════════════════════════════════════════════════════════╝");
+        }
+
+
+        System.out.println("\nTotal Project Duration: " + projectDuration + " time units.");
+    }
+
+    /**
+     * Find critical paths.
+     * Complexidade: O(n)
+     */
+    List<List<Activity>> findCriticalPaths() {// O(n)
+        List<List<Activity>> criticalPaths = new ArrayList<>();
+        List<Activity> currentPath = new ArrayList<>();
+
+        for (Activity activity : activities) {
+            if (activity.getPredecessors().isEmpty() && activity.getSlack() == 0) {
+                findPaths(activity, currentPath, criticalPaths);// O(n)
+            }
+        }
+        return criticalPaths;
+    }
+
+    /**
+     * Find paths recursively.
+     * Complexidade: O(n)
+     */
+    private void findPaths(Activity activity, List<Activity> currentPath, List<List<Activity>> criticalPaths) {
+        currentPath.add(activity);
+
+        if (getSuccessors(activity).isEmpty()) {// O(n)
+            criticalPaths.add(new ArrayList<>(currentPath));// O(n)
+        } else {
+            for (Activity successor : getSuccessors(activity)) {// O(n)
+                if (successor.getSlack() == 0) {
+                    findPaths(successor, currentPath, criticalPaths);
+                }
+            }
+        }
+        currentPath.remove(currentPath.size() - 1);
+    }
+}

@@ -1,0 +1,17 @@
+id_item;priority;item_name
+1001;NORMAL;bench leg  w/hole
+1002;LOW;bench leg w/bolt
+1003;HIGH;bench seat w/holes
+1004;HIGH;bench seat w/nut
+1005;LOW;bolt M6
+1006;NORMAL;finished bench
+1007;LOW;nut M16
+1008;HIGH;polished bench leg
+1009;HIGH;polished bench seat
+1010;NORMAL;raw bench
+1011;LOW;raw bench leg
+1012;LOW;raw bench seat
+1013;NORMAL;threaded rod M16
+1014;LOW;varnish
+1015;NORMAL;wood 3cm
+1016;NORMAL;wood pole 4cm

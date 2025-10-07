@@ -1,0 +1,268 @@
+-- OK
+INSERT INTO Address (street, zip_code, city, country) VALUES ('Tv. Augusto Lessa 23', '4200-047', 'Porto', 'Portugal');
+INSERT INTO Address (street, zip_code, city, country) VALUES ('R. Dr. Barros 93', '4465-219', 'São Mamede de Infesta', 'Portugal');
+INSERT INTO Address (street, zip_code, city, country) VALUES ('EDIFICIO CRISTAL lj18, R. António Correia de Carvalho 88', '4400-023', 'Vila Nova de Gaia', 'Portugal');
+INSERT INTO Address (street, zip_code, city, country) VALUES ('Křemencova 11', '110 00', 'Nové Město', 'Czechia');
+
+-- OK
+insert into Client_Type (name) values ('individual');
+insert into Client_Type (name) values ('empresa');
+
+-- OK
+INSERT INTO Client (client_ID, name, VATIN, contact, email, statusClient, FKtype_ID, FKAddress_ID) VALUES ('456', 'Carvalho e Carvalho, Lda', 'PT501245987', '003518340500','idont@care.com','ativo','1','1');
+INSERT INTO Client (client_ID, name, VATIN, contact, email, statusClient, FKtype_ID, FKAddress_ID) VALUES ('785', 'Tudo para a casa, Lda', 'PT501245488', '003518340500','me@neither.com','ativo','1','2');
+INSERT INTO Client (client_ID, name, VATIN, contact, email, statusClient, FKtype_ID, FKAddress_ID) VALUES ('657', 'Sair de Cena', 'PT501242417', '003518340500','some@email.com','ativo','1','3');
+INSERT INTO Client (client_ID, name, VATIN, contact, email, statusClient, FKtype_ID, FKAddress_ID) VALUES ('348', 'U Fleku', 'CZ6451237810', '004201234567','some.random@email.cz','ativo','1','4');
+
+-- OK
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('15/09/2024', 'DD/MM/YYYY'), TO_DATE('23/09/2024', 'DD/MM/YYYY'), 'Famalicão','Pending', '785');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('15/09/2024', 'DD/MM/YYYY'), TO_DATE('23/09/2024', 'DD/MM/YYYY'), 'Porto','Pending', '785');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('15/09/2024', 'DD/MM/YYYY'), TO_DATE('26/09/2024', 'DD/MM/YYYY'), 'Braga','Pending', '657');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('15/09/2024', 'DD/MM/YYYY'), TO_DATE('26/09/2024', 'DD/MM/YYYY'), 'Aveiro','Pending', '657');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('15/09/2024', 'DD/MM/YYYY'), TO_DATE('25/09/2024', 'DD/MM/YYYY'), 'Alentejo','Pending', '348');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('15/09/2024', 'DD/MM/YYYY'), TO_DATE('25/09/2024', 'DD/MM/YYYY'), 'Lisboa','Pending', '348');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('18/09/2024', 'DD/MM/YYYY'), TO_DATE('25/09/2024', 'DD/MM/YYYY'), 'Algarve','Pending', '785');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('18/09/2024', 'DD/MM/YYYY'), TO_DATE('25/09/2024', 'DD/MM/YYYY'), 'Coimbra','Pending', '785');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('18/09/2024', 'DD/MM/YYYY'), TO_DATE('25/09/2024', 'DD/MM/YYYY'), 'Bragança','Pending', '785');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('18/09/2024', 'DD/MM/YYYY'), TO_DATE('25/09/2024', 'DD/MM/YYYY'), 'Vila Real','Pending', '657');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('18/09/2024', 'DD/MM/YYYY'), TO_DATE('26/09/2024', 'DD/MM/YYYY'), 'Gondomar','Pending', '348');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('18/09/2024', 'DD/MM/YYYY'), TO_DATE('26/09/2024', 'DD/MM/YYYY'), 'Amarante','Pending', '348');
+INSERT INTO "Order" (order_date, delivery_date, location, statusOrder, FKclient_ID) VALUES (TO_DATE('21/09/2024', 'DD/MM/YYYY'), TO_DATE('26/09/2024', 'DD/MM/YYYY'), 'Fafe','Pending', '456');
+
+
+
+-- OK
+INSERT INTO Product_Family (family_ID, name) VALUES ('125', 'Pro Line pots');
+INSERT INTO Product_Family (family_ID, name) VALUES ('130', 'La Belle pots');
+INSERT INTO Product_Family (family_ID, name) VALUES ('132', 'Pro Line pans');
+INSERT INTO Product_Family (family_ID, name) VALUES ('145', 'Pro Line lids');
+INSERT INTO Product_Family (family_ID, name) VALUES ('146', 'Pro Clear lids');
+INSERT INTO Product_Family (family_ID, name) VALUES (0, 'Default Family');
+
+
+
+-- OK
+INSERT INTO Workstation_Type (type_station, name) VALUES ('A4578', '600t cold forging stamping press');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('A4588', '600t cold forging precision stamping press');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('A4598', '1000t cold forging precision stamping press');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('S3271', 'Handle rivet');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('K3675', 'Packaging');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('K3676', 'Packaging for large itens');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('C5637', 'Border trimming');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('D9123', 'Spot welding');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('Q5478', 'Teflon application station');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('Q3547', 'Stainless steel polishing');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('T3452', 'Assembly T1');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('G9273', 'Circular glass cutting');
+INSERT INTO Workstation_Type (type_station, name) VALUES ('G9274', 'Glass trimming');
+
+-- OK
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('9875', 'Press 01', '220-630t cold forging press', 'A4578');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('9886', 'Press 02', '220-630t cold forging press', 'A4578');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('9847', 'Press 03', '220-630t precision cold forging press', 'A4588');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('9855', 'Press 04', '160-1000t precison cold forging press', 'A4588');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('8541', 'Rivet 02', 'Rivet station', 'S3271');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('8543', 'Rivet 03', 'Rivet station', 'S3271');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('6814', 'Packaging 01', 'Packaging station', 'K3675');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('6815', 'Packaging 02', 'Packaging station', 'K3675');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('6816', 'Packaging 03', 'Packaging station', 'K3675');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('6821', 'Packaging 04', 'Packaging station', 'K3675');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('6822', 'Packaging 05', 'Packaging station', 'K3676');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('8167', 'Welding 01', 'Spot welding staion', 'D9123');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('8170', 'Welding 02', 'Spot welding staion', 'D9123');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('8171', 'Welding 03', 'Spot welding staion', 'D9123');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('7235', 'Assembly 01', 'Product assembly station', 'T3452');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('7236', 'Assembly 02', 'Product assembly station', 'T3452');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('7238', 'Assembly 03', 'Product assembly station', 'T3452');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('5124', 'Trimming 01', 'Metal trimming station', 'C5637');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('4123', 'Polishing 01', 'Metal polishing station', 'Q3547');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('4124', 'Polishing 02', 'Metal polishing station', 'Q3547');
+INSERT INTO Workstation (station_ID, name, description, FKtype) VALUES ('4125', 'Polishing 03', 'Metal polishing station', 'Q3547');
+
+-- OK
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5647, 'Disc cutting');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5649, 'Initial pot base pressing');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5651, 'Final pot base pressing');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5653, 'Pot base finishing');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5655, 'Lid pressing');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5657, 'Lid finishing');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5659, 'Pot handles riveting');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5661, 'Lid handle screw');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5663, 'Pot test and packaging');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5665, 'Handle welding');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5667, 'Lid polishing');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5669, 'Pot base polishing');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5671, 'Teflon painting');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5681, 'Initial pan base pressing');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5682, 'Final pan base pressing');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5683, 'Pan base finishing');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5685, 'Handle gluing');
+INSERT INTO Operation_Type (operationTypeid, description) VALUES (5688, 'Pan test and packaging');
+
+-- OK
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5647', 'A4578');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5647', 'A4588');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5647', 'A4598');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5649', 'A4588');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5649', 'A4598');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5651', 'A4588');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5651', 'A4598');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5653', 'C5637');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5655', 'A4588');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5655', 'A4598');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5657', 'C5637');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5659', 'S3271');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5661', 'T3452');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5663', 'K3675');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5665', 'D9123');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5667', 'Q3547');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5669', 'Q3547');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5671', 'Q5478');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5681', 'A4588');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5681', 'A4598');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5682', 'A4588');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5682', 'A4598');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5683', 'C5637');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5683', 'D9123');
+INSERT INTO Operation_Workstation (FkoperationTypeid,FKtype) VALUES ('5688', 'K3675');
+
+-- ok
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('AS12945T22','La Belle 22 5l pot','5l 22 cm aluminium and teflon non stick pot','130');
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('AS12945S22', 'Pro 22 5l pot','5l 22 cm stainless steel pot','125');
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('AS12946S22', 'Pro 22 5l pot bottom','5l 22 cm stainless steel pot bottom' ,'125');
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('AS12947S22', 'Pro 22 lid','22 cm stainless steel lid','145');
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('AS12945S20', 'Pro 20 3l pot','3l 20 cm stainless steel pot','125');
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('AS12946S20', 'Pro 20 3l pot bottom','3l 20 cm stainless steel pot bottom','125');
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('AS12947S20', 'Pro 20 lid','20 cm stainless steel lid','145');
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('AS12945S17', 'Pro 17 2l pot','2l 17 cm stainless steel pot','125');
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('AS12945P17', 'Pro 17 2l sauce pan','2l 17 cm stainless steel souce pan','132');
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('AS12945S48', 'Pro 17 lid','17 cm stainless steel lid','145');
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('AS12945G48', 'Pro Clear 17 lid','17 cm glass lid','146');
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('PN12344A21', DEFAULT,'Screw M6 35 mm',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('PN52384R50', DEFAULT,'300x300 mm 5 mm stainless steel sheet',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('PN52384R10', DEFAULT,'300x300 mm 1 mm stainless steel sheet',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('PN18544A21', DEFAULT,'Rivet 6 mm',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('PN18544C21', DEFAULT,'Stainless steel handle model U6',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('PN18324C54', DEFAULT,'Stainless steel handle model R12',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('PN18324C51', DEFAULT,'Stainless steel handle model R11',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('PN52384R45', DEFAULT,'250x250 mm 5mm stainless steel sheet',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('PN52384R12', DEFAULT,'250x250 mm 1mm stainless steel sheet',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('PN18324C91', DEFAULT,'Stainless steel handle model S26',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12945A01', DEFAULT,'250 mm 5 mm stailess steel disc',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12945A02', DEFAULT,'220 mm pot base phase 1',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12945A03', DEFAULT,'220 mm pot base phase 2',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12945A04', DEFAULT,'220 mm pot base final',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12947A01', DEFAULT,'250 mm 1 mm stailess steel disc',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12947A02', DEFAULT,'220 mm lid pressed',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12947A03', DEFAULT,'220 mm lid polished',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12947A04', DEFAULT,'220 mm lid with handle',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12945A32', DEFAULT,'200 mm pot base phase 1',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12945A33', DEFAULT,'200 mm pot base phase 2',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12945A34', DEFAULT,'200 mm pot base final',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12947A32', DEFAULT,'200 mm lid pressed',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12947A33', DEFAULT,'200 mm lid polished',DEFAULT);
+INSERT INTO Product (product_ID, name ,description,FKfamily_ID) VALUES ('IP12947A34', DEFAULT,'200 mm lid with handle',DEFAULT);
+INSERT INTO Product (Product_ID, name, description, FKfamily_ID) VALUES ('não definido', DEFAULT, 'Placeholder for undefined product', DEFAULT);
+
+-- ok
+INSERT INTO Raw_Material (RM_ID, description) VALUES ('PN94561L67','Coolube 2210XP');
+INSERT INTO Raw_Material (RM_ID, description) VALUES ('não definido', 'Placeholder for undefined product');
+
+-- ok
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES ('PN94561L67',DEFAULT ,'Raw Material');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'AS12945T22','Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'AS12945S22','Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'AS12946S22','Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'AS12947S22','Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'AS12945S20','Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'AS12946S20','Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'AS12947S20','Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'AS12945S17','Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'AS12945P17','Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'AS12945S48','Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'AS12945G48','Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'PN12344A21','Component');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'PN52384R50','Component');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'PN52384R10','Component');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'PN18544A21','Component');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'PN18544C21','Component');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'PN18324C54','Component');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'PN18324C51','Component');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'PN52384R45','Component');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'PN52384R12','Component');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'PN18324C91','Component');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12945A01','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12945A02','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12945A03','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12945A04','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12947A01','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12947A02','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12947A03','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12947A04','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12945A32','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12945A33','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12945A34','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12947A32','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12947A33','Intermediate Product');
+INSERT INTO Part (Raw_MaterialRM_ID, ProductProduct_ID,type) VALUES (DEFAULT,'IP12947A34','Intermediate Product');
+
+-- ok
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('115','5659','AS12946S22','1','unit',NULL); 1
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('114','5653','IP12945A04','1','unit','115');2
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('112','5651','IP12945A03','1','unit','114');3
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('103','5649','IP12945A02','1','unit','112');4
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('100','5647','IP12945A01','1','unit','103');5
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('124','5667','AS12947S22','1','unit',NULL);
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('123','5661','IP12947A04','1','unit','124');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('122','5657','IP12947A03','1','unit','123');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('121','5655','IP12947A02','1','unit','122');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('120','5647','IP12947A01','1','unit','121');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('130','5663','AS12945S22','1','unit',NULL);
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('154','5659','AS12946S20','1','unit',NULL);
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('153','5653','IP12945A34','1','unit','154');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('152','5651','IP12945A33','1','unit','153');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('151','5649','IP12945A32','1','unit','152');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('150','5647','IP12945A01','1','unit','151');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('164','5667','AS12947S20','1','unit',NULL);
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('163','5661','IP12947A34','1','unit','164');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('162','5657','IP12947A33','1','unit','163');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('161','5655','IP12947A32','1','unit','162');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('160','5647','IP12947A01','1','unit','161');
+INSERT INTO Operation (Operation_id,FKoperationTypeid,FKProduct_ID,quantity,unit,nextOperation_id) VALUES ('170','5663','AS12945S20','1','unit',NULL);
+
+-- Ok
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('14','100','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('23','103','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('1','103','5','ml');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('24','112','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('1','112','5','ml');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('25','114','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('26','115','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('17','115','2','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('15','120','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('27','121','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('1','121','5','ml');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('28','122','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('29','123','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('18','123','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('30','124','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('5','130','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('4','130','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('14','150','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('23','151','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('1','151','5','ml');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('34','152','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('1','152','5','ml');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('35','153','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('36','153','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('36','154','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('17','154','2','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('15','160','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('27','161','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('1','161','5','ml');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('34','162','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('35','163','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('19','163','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('36','164','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('7','170','1','unit');
+INSERT INTO Op_input (FKpart_ID,FKOperation__ID,quantity,unit) VALUES ('8','170','1','unit');

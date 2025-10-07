@@ -1,0 +1,31 @@
+@startuml
+
+class TimeCalculator {
+    - List<WorkStation> workStations
+    + TimeCalculator(List<WorkStation> workStations)
+    + printTotalOperationTimes()
+}
+
+class WorkStation {
+    - String workstationID
+    - String operation
+    - int processingTime
+    - int availableAt
+    - int totalProductionTime
+    + WorkStation(String name, String operation, int time)
+    + processArticle(Article article, int currentTime)
+    + isAvailable(int currentTime): boolean
+    + getOperation(): String
+    + getProcessingTime(): int
+    + getTotalProductionTime(): int
+    + getWorkstationID(): String
+}
+
+class Article {
+    + getId(): String
+}
+
+TimeCalculator "1" -- "0..*" WorkStation : uses >
+WorkStation "1" -- "0..*" Article : processes >
+
+@enduml

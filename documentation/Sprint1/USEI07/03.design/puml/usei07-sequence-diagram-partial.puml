@@ -1,0 +1,45 @@
+@startuml
+actor User
+participant "SimulatorUI" as UI
+participant "SimulatorController" as Controller
+participant "Simulator" as Sim
+
+User -> UI: Start simulation
+activate UI
+UI -> UI: Ask if user wants priority mode
+UI -> User: "run in priority mode? (yes/no)"
+deactivate UI
+User -> UI: "no"
+activate UI
+UI -> Controller: startSimulator(usePriority = false)
+activate Controller
+Controller -> Sim: new Simulator(items, workStations, usePriority)
+activate Sim
+Sim -> Sim: Setup workstations
+Sim -> Sim: Setup queues
+
+loop While items are processed
+    Sim -> Sim: Process articles and update flow dependencies
+end
+
+Sim -> Controller: Return simulation result
+deactivate Sim
+Controller -> UI: Return operation status
+deactivate Controller
+UI -> User: "Simulation worked as expected!"
+
+UI -> Controller: request flow dependencies
+activate Controller
+Controller -> Sim: getFlowDependencies()
+activate Sim
+Sim -> Sim: Calculate flow dependencies
+Sim -> Controller: Return flow dependencies
+deactivate Sim
+Controller -> UI: Return flow dependencies
+deactivate Controller
+
+UI -> User: "Flow dependencies:"
+UI -> User: "From Station A to Station B: N transitions"
+UI -> User: "Total production time = Z units of time."
+deactivate UI
+@enduml

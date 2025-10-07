@@ -1,0 +1,37 @@
+    public static <V, E> boolean hasCircularDependency(Graph<V, E> g) {
+        boolean[] visited = new boolean[g.numVertices()]; //O(N)
+        boolean[] recursionStack = new boolean[g.numVertices()]; //O(N)
+
+        for (V vertex : g.vertices()) { //O(N)
+            if (!visited[g.key(vertex)]) { // O(1)
+                if (detectCycleDFS(g, vertex, visited, recursionStack)) { //O(M)
+                    return true; // Cycle detected
+                }
+            }
+        }
+        return false; // No cycles detected
+    }
+
+    static <V, E> boolean detectCycleDFS(Graph<V, E> g, V vertex, boolean[] visited, boolean[] recursionStack) {
+        visited[g.key(vertex)] = true; //O(1)
+        recursionStack[g.key(vertex)] = true;
+
+        for (V adjVertex : g.adjVertices(vertex)) { //O(M)
+            if (!visited[g.key(adjVertex)] && detectCycleDFS(g, adjVertex, visited, recursionStack)) { //O(1)
+                return true; // Cycle detected
+            } else if (recursionStack[g.key(adjVertex)]) { //O(1)
+                return true; // Cycle detected
+            }
+        }
+
+        recursionStack[g.key(vertex)] = false; // Remove the vertex from the recursion stack
+        return false;
+    }
+}
+
+Total Complexity
+Summing up the parts:
+- O(M) for initializing and iterating over the vertices.
+- O(N) for traversing the edges in the detectCycleDFS method.
+Final complexity:
+- O(M+N)

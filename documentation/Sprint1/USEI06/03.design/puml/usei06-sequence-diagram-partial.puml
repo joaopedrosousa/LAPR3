@@ -1,0 +1,46 @@
+@startuml
+actor User
+participant "SimulatorUI" as UI
+participant "SimulatorController" as Controller
+participant "Simulator" as Sim
+
+User -> UI: Start simulation
+activate UI
+UI -> UI: Ask if user wants priority mode
+UI -> User: "run in priority mode? (yes/no)"
+deactivate UI
+User -> UI: "no"
+activate UI
+UI -> Controller: startSimulator(usePriority = false)
+activate Controller
+Controller -> Sim: new Simulator(items, workStations, usePriority)
+activate Sim
+Sim -> Sim: Setup workstations
+Sim -> Sim: Setup queues
+
+loop While items are processed
+    Sim -> Sim: Process articles
+end
+
+Sim -> Controller: Return simulation result
+deactivate Sim
+Controller -> UI: Return operation status
+deactivate Controller
+UI -> User: "Simulation worked as expected!"
+
+UI -> Controller: request average times
+activate Controller
+Controller -> Sim: getAverageTimes()
+activate Sim
+Sim -> Sim: Calculate average execution and waiting times
+Sim -> Controller: Return average times
+deactivate Sim
+Controller -> UI: Return average times
+deactivate Controller
+
+UI -> User: "Average times per operation:"
+UI -> User: "Operation 1: Avg Exec Time = X, Avg Wait Time = Y"
+UI -> User: "Operation 2: Avg Exec Time = X, Avg Wait Time = Y"
+UI -> User: "Total production time = Z units of time."
+deactivate UI
+@enduml

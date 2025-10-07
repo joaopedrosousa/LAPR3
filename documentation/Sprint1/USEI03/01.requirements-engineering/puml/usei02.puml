@@ -1,0 +1,24 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - Alternative One
+
+autonumber
+
+actor "Unknown user" as User
+participant ":System" as System
+
+activate User
+
+    User -> System : asks to start the simulation
+        activate System
+
+    System -> User : operation status
+
+
+    deactivate System
+
+
+@enduml

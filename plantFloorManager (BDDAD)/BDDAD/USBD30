@@ -1,0 +1,85 @@
+CREATE OR REPLACE FUNCTION update_stock (
+    p_PartPARTNUMBER IN Part.Part_ID%TYPE,
+    p_Amount IN NUMBER
+) RETURN VARCHAR2
+IS
+    v_Part_Type VARCHAR2(50);
+    v_Reserved NUMBER := 0;
+    v_Min_Stock NUMBER := 0;
+    v_Current_Stock NUMBER := 0;
+BEGIN
+    -- Definir o nível de isolamento
+    EXECUTE IMMEDIATE 'SET TRANSACTION ISOLATION LEVEL SERIALIZABLE';
+
+    -- Obter o tipo de peça
+    BEGIN
+        SELECT CASE
+                   WHEN EXISTS (SELECT 1 FROM Component WHERE Component_ID = p_PartPARTNUMBER) THEN 'Component'
+                   WHEN EXISTS (SELECT 1 FROM Raw_Material WHERE RM_ID = p_PartPARTNUMBER) THEN 'Raw Material'
+                   ELSE 'Unknown'
+               END
+        INTO v_Part_Type
+        FROM DUAL;
+
+        -- Procura valores do stock
+        SELECT NVL(SUM(quantity), 0)
+        INTO v_Reserved
+        FROM Reserved
+        WHERE Part_ID = p_PartPARTNUMBER;
+
+        SELECT Stock, StockMin
+        INTO v_Current_Stock, v_Min_Stock
+        FROM BuyPart
+        WHERE Part_ID = p_PartPARTNUMBER;
+
+        -- Verificar o tipo e atualizar stock
+        IF v_Part_Type = 'Component' THEN
+            UPDATE BuyPart
+            SET Stock = Stock - p_Amount
+            WHERE Part_ID = p_PartPARTNUMBER
+            AND (Stock - p_Amount) >= (v_Reserved + v_Min_Stock);
+
+            IF SQL%ROWCOUNT = 0 THEN
+                RAISE_APPLICATION_ERROR(-20001, 'Stock insuficiente para concluir a operação.
+                O stock não pode ficar abaixo da quantidade reservada.');
+            END IF;
+
+        ELSIF v_Part_Type = 'Raw Material' THEN
+            UPDATE BuyPart
+            SET Stock = Stock - p_Amount
+            WHERE Part_ID = p_PartPARTNUMBER
+            AND (Stock - p_Amount) >= (v_Reserved + v_Min_Stock);
+
+
+            IF SQL%ROWCOUNT = 0 THEN
+                RAISE_APPLICATION_ERROR(-20001, 'Stock insuficiente para concluir a operação.
+                O stock não pode ficar abaixo da quantidade reservada.');
+            END IF;
+
+        ELSE
+            RAISE_APPLICATION_ERROR(-20002, 'A peça não é um Componente nem Matéria-Prima.');
+        END IF;
+    END;
+
+    -- Commit após sucesso
+    COMMIT;
+    RETURN 'Atualização de stock bem-sucedida.';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+            ROLLBACK;
+            RETURN 'Erro: Peça não encontrada.';
+        WHEN OTHERS THEN
+            ROLLBACK;
+            RETURN 'Erro: ' || SQLERRM;
+END;
+/
+
+DECLARE
+    result VARCHAR2(100);
+BEGIN
+    result := update_stock('PN12344A21', 40);
+    DBMS_OUTPUT.PUT_LINE(result);
+END;
+/
+

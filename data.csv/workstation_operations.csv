@@ -1,0 +1,44 @@
+workstation;name_oper;time
+ws9875;Disc cutting;140
+ws9886;Disc cutting;140
+ws9847;Disc cutting;130
+ws9847;Initial pot base pressing;100
+ws9847;Final pot base pressing;150
+ws9847;Lid pressing;100
+ws9847;Initial pan base pressing;190
+ws9847;Final pan base pressing;790
+ws9855;Disc cutting;130
+ws9855;Initial pot base pressing;100
+ws9855;Final pot base pressing;150
+ws9855;Lid pressing;100
+ws9855;Initial pan base pressing;190
+ws9855;Final pan base pressing;790
+ws8541;Pot handles riveting;650
+ws8543;Pot handles riveting;650
+ws6814;Pot test and packaging;290
+ws6814;Pan test and packaging;3500
+ws6815;Pot test and packaging;290
+ws6815;Pan test and packaging;3500
+ws6816;Pot test and packaging;290
+ws6816;Pot test and packaging;290
+ws6816;Pan test and packaging;3500
+ws6821;Pot test and packaging;290
+ws6821;Pan test and packaging;3500
+ws8167;Handle welding;150
+ws8167;Pan base finishing;250
+ws8170;Handle welding;150
+ws8170;Pan base finishing;250
+ws8171;Handle welding;150
+ws8171;Pan base finishing;250
+ws7235;Lid handle screw;175
+ws7236;Lid handle screw;175
+ws7238;Lid handle screw;175
+ws5124;Pot base finishing;400
+ws5124;Lid finishing;260
+ws5124;Pan base finishing;1000
+ws4123;Lid polishing;1500
+ws4123;Pot base polishing;300
+ws4124;Lid polishing;1500
+ws4124;Pot base polishing;300
+ws4125;Lid polishing;1500
+ws4125;Pot base polishing;300

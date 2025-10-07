@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - User Story USEI14
+
+autonumber
+
+actor "prodPlanSimulator \n(PPS)" as PPS
+participant ":System" as System
+
+activate PPS
+
+    PPS -> System : requests to identify and prioritize \n critical path operations.
+    activate System
+
+        System -> System : traverse the production tree \n to calculate dependency levels.
+        System -> System : store operations in a priority queue.
+        System -> System : sort operations by importance \n (depth in the production tree).
+
+        System --> PPS : presents the critical path operations \n in prioritized order.
+    deactivate System
+
+deactivate PPS
+
+@enduml

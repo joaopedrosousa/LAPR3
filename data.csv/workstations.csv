@@ -1,0 +1,30 @@
+﻿workstation;name_oper;time
+ws11;CUT;21
+ws12;CUT;25
+ws13;CUT;25
+ws21;DRILL;36
+ws22;DRILL;26
+ws31;SCREW;50
+ws32;SCREW;74
+ws41;POLISH;77
+ws42;POLISH;84
+ws43;POLISH;81
+ws44;POLISH;76
+ws51;VARNISH;316
+ws52;VARNISH;107
+ws53;VARNISH;342
+ws54;VARNISH;101
+ws55;VARNISH;326
+ws56;VARNISH;177
+ws61;PACK;195
+ws62;PACK;162
+ws33;assemble bench;34
+ws92;cut bench leg;22
+ws67;cut bench seat;77
+ws70;drill bench leg;89
+ws79;drill bench seat;76
+ws99;fix bolt M16 22;11
+ws73;fix nut M16 21;23
+ws76;polish bench leg;34
+ws88;polish bench seat;66
+ws89;varnish bench;45

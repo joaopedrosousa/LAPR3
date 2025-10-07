@@ -1,0 +1,37 @@
+-- Registo de workstations validando os tipos e as relações existentes no sistema.
+
+CREATE OR REPLACE FUNCTION RegisterWorkstation(
+    p_station_ID IN Workstation.station_ID%TYPE,
+    p_name IN Workstation.name%TYPE,
+    p_description IN Workstation.description%TYPE,
+    p_FKtype IN Workstation.FKtype%TYPE
+)
+RETURN VARCHAR2
+IS
+    v_message VARCHAR2(500);
+BEGIN
+    INSERT INTO Workstation (station_ID, name, description, FKtype)
+    VALUES (p_station_ID, p_name, p_description, p_FKtype);
+
+    v_message := '{"status":"SUCCESS","message":"Workstation registered successfully.","station_ID":' || p_station_ID || '}';
+    RETURN v_message;
+
+EXCEPTION
+    WHEN DUP_VAL_ON_INDEX THEN
+        RAISE_APPLICATION_ERROR(-20001, 'Workstation ID already exists.');
+    WHEN VALUE_ERROR THEN
+        RAISE_APPLICATION_ERROR(-20002, 'Invalid input data provided.');
+    WHEN OTHERS THEN
+        RAISE_APPLICATION_ERROR(-20003, 'Unexpected error occurred: ' || SQLERRM);
+END;
+/
+
+
+-- testes de validações 
+DECLARE
+    v_result VARCHAR2(500);
+BEGIN
+    v_result := RegisterWorkstation(102, 'Packaging 06', 'Packaging station', 'K3675');
+    DBMS_OUTPUT.PUT_LINE(v_result);
+END;
+/

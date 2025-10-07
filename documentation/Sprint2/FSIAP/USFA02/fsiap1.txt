@@ -1,0 +1,13 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2024.11.21 14:11:03 =~=~=~=~=~=~=~=~=~=~=~=
+Temperatura inicial: 24.50 ºC
+Humidade inicial: 96.00 %
+Humidade atual: 87.00% Temperatura atual: 23.40 ºC
+Humidade atual: 82.00% Temperatura atual: 23.00 ºC
+Humidade atual: 74.00% Temperatura atual: 22.70 ºC
+Humidade atual: 71.00% Temperatura atual: 22.60 ºC
+Humidade atual: 69.00% Temperatura atual: 22.20 ºC
+Humidade atual: 69.00% Temperatura atual: 22.20 ºC
+Humidade atual: 68.00% Temperatura atual: 21.90 ºC
+Humidade atual: 68.00% Temperatura atual: 21.80 ºC
+Humidade atual: 68.00% Temperatura atual: 21.80 ºC
+Humidade atual: 69.00% Temperatura atual: 21.80 ºC

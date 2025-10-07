@@ -1,0 +1,94 @@
+CREATE OR REPLACE FUNCTION GetProductOperations(p_Product_ID IN VARCHAR2)
+RETURN SYS_REFCURSOR
+IS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+    OPEN v_cursor FOR
+        WITH ProductHierarchy(Product_ID, Path) AS (
+            -- Caso base: Produto inicial
+            SELECT Product_ID, '/' || Product_ID || '/'
+            FROM Product
+            WHERE Product_ID = p_Product_ID
+
+            UNION ALL
+
+            -- Caso recursivo: Subprodutos fabricados na fábrica
+            SELECT o.OutputPart_ID AS Product_ID, Path || o.OutputPart_ID || '/'
+            FROM ProductHierarchy ph
+            JOIN Operation o ON ph.Product_ID = o.Product_ID
+            WHERE o.OutputPart_ID IN (SELECT Product_ID FROM Product)
+              AND INSTR(Path, '/' || o.OutputPart_ID || '/') = 0 -- Evitar ciclos
+        )
+        SELECT
+            o.Operation_ID,                 -- ID da operação
+            o.FKoperationType_ID,           -- Tipo da operação
+            o.nextOperation_ID,             -- Próxima operação
+            o.Product_ID,                   -- Produto relacionado à operação
+            o.OutputPart_ID,                -- Peça gerada pela operação
+            o.Outputquantity,               -- Quantidade gerada
+            o.ExpectedTime,                 -- Tempo esperado para execução
+            o.unit,                         -- Unidade da operação
+            ii.FKpart_ID AS InputPart_ID,   -- ID do insumo
+            ii.quantity AS InputQuantity,   -- Quantidade do insumo
+            ii.unit AS InputUnit            -- Unidade do insumo
+        FROM
+            Operation o
+        LEFT JOIN Op_Input ii ON o.Operation_ID = ii.FKOperation_ID
+        WHERE
+            o.Product_ID IN (SELECT Product_ID FROM ProductHierarchy);
+
+    RETURN v_cursor;
+END;
+/
+
+
+
+--TESTE
+DECLARE
+    v_ops SYS_REFCURSOR;
+    v_operation_ID Operation.Operation_ID%TYPE;
+    v_FKoperationType_ID Operation.FKoperationType_ID%TYPE;
+    v_nextOperation_ID Operation.nextOperation_ID%TYPE;
+    v_Product_ID Operation.Product_ID%TYPE;
+    v_OutputPart_ID Operation.OutputPart_ID%TYPE;
+    v_Outputquantity Operation.Outputquantity%TYPE;
+    v_ExpectedTime Operation.ExpectedTime%TYPE;
+    v_unit Operation.unit%TYPE;
+    v_InputPart_ID Op_Input.FKpart_ID%TYPE;
+    v_InputQuantity Op_Input.quantity%TYPE;
+    v_InputUnit Op_Input.unit%TYPE;
+BEGIN
+    -- Testar com um Product_ID existente
+    v_ops := GetProductOperations('AS12945S22');
+
+    -- Iterar sobre os resultados
+    LOOP
+        FETCH v_ops INTO 
+            v_operation_ID,
+            v_FKoperationType_ID,
+            v_nextOperation_ID,
+            v_Product_ID,
+            v_OutputPart_ID,
+            v_Outputquantity,
+            v_ExpectedTime,
+            v_unit,
+            v_InputPart_ID,
+            v_InputQuantity,
+            v_InputUnit;
+
+        EXIT WHEN v_ops%NOTFOUND;
+
+        -- Exibir os resultados
+        DBMS_OUTPUT.PUT_LINE('Operation ID: ' || v_operation_ID || 
+                             ', Product ID: ' || v_Product_ID || 
+                             ', Output Part ID: ' || v_OutputPart_ID || 
+                             ', Input Part ID: ' || v_InputPart_ID || 
+                             ', Expected Time: ' || v_ExpectedTime || 
+                             ', Input Quantity: ' || v_InputQuantity);
+    END LOOP;
+
+    -- Fechar o cursor
+    CLOSE v_ops;
+END;
+/
+

@@ -1,0 +1,55 @@
+@startuml
+
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Class Diagram - Import Articles, Workstations, and Prioritize Quality Checks
+
+class User {
+    +requestImportFile(filePath: String): void
+    +requestPrioritization(): void
+}
+
+class System {
+    +importArticlesAndWorkstations(filePath: String): void
+    +prioritizeQualityChecks(): void
+}
+
+class QualityCheck {
+    -name: String
+    -priority: int
+    +getPriority(): int
+    +setPriority(priority: int): void
+}
+
+class PriorityQueue {
+    -heap: List<QualityCheck>
+    +addCheck(check: QualityCheck): void
+    +removeHighestPriority(): QualityCheck
+    +peekHighestPriority(): QualityCheck
+}
+
+class Article {
+    -id: String
+    -name: String
+    -workstation: Workstation
+    +getDetails(): String
+}
+
+class Workstation {
+    -id: String
+    -name: String
+    -articles: List<Article>
+    +addArticle(article: Article): void
+    +removeArticle(article: Article): void
+    +getArticles(): List<Article>
+}
+
+User --> System : interacts with
+System --> Workstation : manages
+System --> Article : manages
+System --> PriorityQueue : utilizes
+PriorityQueue --> QualityCheck : organizes
+
+@enduml

@@ -1,0 +1,359 @@
+-- USBD12:
+
+CREATE OR REPLACE PROCEDURE GetProductParts (
+    p_product_id IN VARCHAR2,
+    parts_cursor OUT SYS_REFCURSOR
+) AS
+BEGIN
+    OPEN parts_cursor FOR
+    WITH RECURSIVE ProductParts (part_id, description, quantity) AS (
+        -- Partes diretamente associadas ao produto inicial
+        SELECT 
+            p.part_id,
+            p.description,
+            oi.quantity
+        FROM 
+            Product prod
+        JOIN 
+            Operation o ON o.FKBOOid = prod.product_id
+        JOIN 
+            Op_Input oi ON oi.FKoperation_ID = o.operation_id
+        JOIN 
+            Part p ON p.part_id = oi.FKpart_ID
+        WHERE 
+            prod.product_id = p_product_id
+        UNION ALL
+        -- Subprodutos e suas partes
+        SELECT 
+            p.part_id,
+            p.description,
+            pp.quantity * oi.quantity AS total_quantity
+        FROM 
+            ProductParts pp
+        JOIN 
+            Operation o ON o.component_ID = pp.part_id
+        JOIN 
+            Op_Input oi ON oi.FKoperation_ID = o.operation_id
+        JOIN 
+            Part p ON p.part_id = oi.FKpart_ID
+    )
+    SELECT 
+        part_id,
+        description,
+        SUM(quantity) AS total_quantity
+    FROM 
+        ProductParts
+    GROUP BY 
+        part_id, description;
+END;
+/
+
+
+
+
+
+
+
+-- USBD13:
+
+CREATE OR REPLACE PROCEDURE GetProductOperations (
+    p_product_id IN VARCHAR2,
+    operations_cursor OUT SYS_REFCURSOR
+) AS
+BEGIN
+    OPEN operations_cursor FOR
+    WITH RECURSIVE OperationHierarchy (product_id, operation_id, operation_description, workstation_type, input_part, input_quantity, output_part) AS (
+        -- Operações diretamente associadas ao produto
+        SELECT 
+            p.product_id,
+            o.operation_id,
+            ot.description AS operation_description,
+            wt.name AS workstation_type,
+            i.FKpart_ID AS input_part,
+            i.quantity AS input_quantity,
+            o.component_ID AS output_part
+        FROM 
+            Product p
+        JOIN 
+            Operation o ON o.FKBOOid = p.product_id
+        JOIN 
+            Operation_Type ot ON ot.operationTypeid = o.FKoperationTypeid
+        LEFT JOIN 
+            Operation_Workstation ow ON ow.FkoperationTypeid = o.FKoperationTypeid
+        LEFT JOIN 
+            Workstation_Type wt ON wt.type_station = ow.FKtype
+        LEFT JOIN 
+            Op_Input i ON i.FKoperation_ID = o.operation_id
+        WHERE 
+            p.product_id = p_product_id
+
+        UNION ALL
+
+        -- Operações associadas a subprodutos
+        SELECT 
+            ph.product_id,
+            o.operation_id,
+            ot.description AS operation_description,
+            wt.name AS workstation_type,
+            i.FKpart_ID AS input_part,
+            i.quantity AS input_quantity,
+            o.component_ID AS output_part
+        FROM 
+            OperationHierarchy ph
+        JOIN 
+            Product sp ON sp.product_id = ph.output_part
+        JOIN 
+            Operation o ON o.FKBOOid = sp.product_id
+        JOIN 
+            Operation_Type ot ON ot.operationTypeid = o.FKoperationTypeid
+        LEFT JOIN 
+            Operation_Workstation ow ON ow.FkoperationTypeid = o.FKoperationTypeid
+        LEFT JOIN 
+            Workstation_Type wt ON wt.type_station = ow.FKtype
+        LEFT JOIN 
+            Op_Input i ON i.FKoperation_ID = o.operation_id
+    )
+    SELECT 
+        operation_id,
+        operation_description,
+        workstation_type,
+        input_part,
+        input_quantity,
+        output_part
+    FROM 
+        OperationHierarchy;
+END;
+/
+
+
+
+-- USBD14:
+
+CREATE OR REPLACE PROCEDURE GetProductsUsingAllMachines (
+    products_cursor OUT SYS_REFCURSOR
+) AS
+BEGIN
+    OPEN products_cursor FOR
+    WITH MachineCoverage AS (
+        -- Lista de todos os tipos de máquinas disponíveis
+        SELECT DISTINCT type_station AS machine_type
+        FROM Workstation_Type
+    ),
+    ProductMachines AS (
+        -- Lista de tipos de máquinas utilizados por cada produto
+        SELECT DISTINCT
+            p.product_id,
+            wt.type_station AS machine_type
+        FROM
+            Product p
+        JOIN
+            Operation o ON o.FKBOOid = p.product_id
+        JOIN
+            Operation_Type ot ON ot.operationTypeid = o.FKoperationTypeid
+        JOIN
+            Operation_Workstation ow ON ow.FkoperationTypeid = ot.operationTypeid
+        JOIN
+            Workstation_Type wt ON wt.type_station = ow.FKtype
+        UNION ALL
+        -- Inclui subprodutos e suas máquinas
+        SELECT DISTINCT
+            sp.product_id,
+            wt.type_station AS machine_type
+        FROM
+            ProductMachines pm
+        JOIN
+            Product sp ON sp.product_id = pm.product_id
+        JOIN
+            Operation o ON o.FKBOOid = sp.product_id
+        JOIN
+            Operation_Type ot ON ot.operationTypeid = o.FKoperationTypeid
+        JOIN
+            Operation_Workstation ow ON ow.FkoperationTypeid = ot.operationTypeid
+        JOIN
+            Workstation_Type wt ON wt.type_station = ow.FKtype
+    ),
+    ProductsCoveringAllMachines AS (
+        -- Verifica se um produto cobre todos os tipos de máquinas
+        SELECT
+            pm.product_id
+        FROM
+            ProductMachines pm
+        GROUP BY
+            pm.product_id
+        HAVING
+            COUNT(DISTINCT pm.machine_type) = (SELECT COUNT(*) FROM MachineCoverage)
+    )
+    SELECT
+        p.product_id,
+        p.name
+    FROM
+        ProductsCoveringAllMachines pcm
+    JOIN
+        Product p ON p.product_id = pcm.product_id;
+END;
+/
+
+
+
+
+
+
+--USBD15:
+
+SELECT * FROM Workstation;
+
+
+CREATE OR REPLACE FUNCTION regWorkstation(
+    p_station_ID IN NUMBER,
+    p_name IN VARCHAR2,
+    p_description IN VARCHAR2,
+    p_FKtype IN VARCHAR2
+) RETURN VARCHAR2 IS
+BEGIN
+    -- Insere a estação de trabalho na tabela Workstation
+    INSERT INTO Workstation (station_ID, name, description, FKtype)
+    VALUES (p_station_ID, p_name, p_description, p_FKtype);
+
+    RETURN 'Workstation registered successfully. Station ID: ' || p_station_ID;
+
+EXCEPTION
+    WHEN DUP_VAL_ON_INDEX THEN
+        RETURN 'Error: Workstation with ID ' || p_station_ID || ' already exists.';
+    WHEN OTHERS THEN
+        RETURN 'Error registering workstation: ' || SQLERRM;
+END regWorkstation;
+/
+
+DECLARE
+    v_result VARCHAR2(255);
+BEGIN
+    v_result := regWorkstation(
+        p_station_ID => 102,
+        p_name => 'Assembly Station',
+        p_description => 'Station for assembly tasks.',
+        p_FKtype => 'T3452'
+    );
+
+    DBMS_OUTPUT.PUT_LINE(v_result);
+END;
+
+
+
+
+
+
+-- USBD16
+
+CREATE OR REPLACE FUNCTION regProduct(
+    p_product_ID IN VARCHAR2,
+    p_name IN VARCHAR2,
+    p_description IN VARCHAR2,
+    p_FKfamily_ID IN NUMBER
+) RETURN VARCHAR2 IS
+BEGIN
+    -- Insere o produto na tabela
+    INSERT INTO Product (product_ID, name, description, FKfamily_ID)
+    VALUES (p_product_ID, p_name, p_description, p_FKfamily_ID);
+
+    -- Retorna uma mensagem de sucesso
+    RETURN 'Product registered successfully. Product ID: ' || p_product_ID;
+
+EXCEPTION
+    WHEN DUP_VAL_ON_INDEX THEN
+
+        RETURN 'Error: Product with ID ' || p_product_ID || ' already exists.';
+    WHEN OTHERS THEN
+
+        RETURN 'Error registering product: ' || SQLERRM;
+END regProduct;
+/
+
+-- Teste da USBD16
+
+DECLARE
+    v_result VARCHAR2(255);
+BEGIN
+    -- Chama a função regProduct com parâmetros de teste
+    v_result := regProduct(
+        p_product_ID => 'AS12945S22',
+        p_name => 'Sample Product',
+        p_description => 'This is a sample product description.',
+        p_FKfamily_ID => 130
+    );
+
+    -- Exibe o resultado retornado pela função
+    DBMS_OUTPUT.PUT_LINE(v_result);
+
+END;
+/
+
+
+
+
+-- USBD18
+CREATE OR REPLACE FUNCTION DEACTIVATECUSTOMER
+           (p_client_ID IN Client.client_ID%type) 
+          RETURN  varchar2
+          IS
+              v_message varchar(500);
+              v_order_counter number;
+              v_client_exists Client.client_ID%TYPE;
+          BEGIN
+          select client_ID into v_client_exists
+          from Client
+          where client_ID = p_client_ID;
+            
+            select count(*)into v_order_counter from "Order" 
+            where "Order".FKclient_ID = p_client_ID 
+                and statusOrder = 'Pending';
+            
+            IF v_order_counter > 0 then
+                    RAISE_APPLICATION_ERROR(-20010, 'Customer cannot be deactivated because there are undelivered orders.');
+                    
+            ELSE
+                UPDATE Client set statusClient = 'inativo'
+                where client_ID = p_client_ID;
+                    
+                v_message := 'Custumer with ID: ' || p_client_ID || ' has been deactivated with success.';
+               return v_message;
+               end IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(-20011, 'Customer with ID ' || p_client_ID || ' does not exist.');
+END DEACTIVATECUSTOMER;
+/           
+
+
+
+--------------------------------------------------------------------------------
+
+-- Customer cannot be deactivated
+DECLARE
+    v_result VARCHAR2(500);
+BEGIN
+    v_result := DEACTIVATECUSTOMER(456);
+    DBMS_OUTPUT.PUT_LINE(v_result);
+END;
+/
+-- alterar a order do client 456 para done para poder desativar
+update "Order" set statusOrder = 'Done' Where FKclient_ID = '456'; 
+
+-- Customer can be deactivated
+DECLARE
+    v_result VARCHAR2(500);
+BEGIN
+    v_result := DEACTIVATECUSTOMER(456);
+    DBMS_OUTPUT.PUT_LINE(v_result);
+END;
+/
+
+select * from Client;
+
+-- Customer doesnt exist
+DECLARE
+    v_result VARCHAR2(500);
+BEGIN
+    v_result := DEACTIVATECUSTOMER(1000);
+    DBMS_OUTPUT.PUT_LINE(v_result);
+END;
+/

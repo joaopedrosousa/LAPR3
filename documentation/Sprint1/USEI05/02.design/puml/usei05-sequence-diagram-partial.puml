@@ -1,0 +1,47 @@
+@startuml
+
+participant TimePercentage
+participant CSVLoader
+participant WorkStation
+participant WorkstationOperationData
+
+autonumber 1
+-> TimePercentage: printWorkstationOperationTimesWithPercentages()
+
+autonumber 1.1
+
+activate TimePercentage
+    TimePercentage -> CSVLoader: getWorkstations()
+        activate CSVLoader
+            CSVLoader -> TimePercentage: List<WorkStation>
+        deactivate CSVLoader
+
+    TimePercentage -> TimePercentage: Calculate operation times and percentages
+        activate TimePercentage
+            loop For each WorkStation in workstations
+                TimePercentage -> WorkStation: getWorkstationID()
+                    activate WorkStation
+                        WorkStation -> TimePercentage: workstationID
+                    deactivate WorkStation
+
+                TimePercentage -> WorkStation: getOperation()
+                    activate WorkStation
+                        WorkStation -> TimePercentage: operationName
+                    deactivate WorkStation
+
+                TimePercentage -> WorkStation: getProcessingTime()
+                    activate WorkStation
+                        WorkStation -> TimePercentage: processingTime
+                    deactivate WorkStation
+
+                TimePercentage -> TimePercentage: Store operation time data
+            end
+
+        deactivate TimePercentage
+
+    TimePercentage -> TimePercentage: Sort and prepare output data
+    TimePercentage -> TimePercentage: Print results
+<-- TimePercentage
+deactivate TimePercentage
+
+@enduml

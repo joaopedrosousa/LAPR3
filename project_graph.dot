@@ -1,0 +1,20 @@
+digraph G {
+  "Start" -> "A" [label="0,00"];
+  "Start" -> "B" [label="0,00"];
+  "A" -> "D" [label="1,00"];
+  "B" -> "C" [label="4,00"];
+  "C" -> "F" [label="2,00"];
+  "D" -> "E" [label="3,00"];
+  "D" -> "F" [label="3,00"];
+  "E" -> "G" [label="2,00"];
+  "F" -> "G" [label="4,00"];
+  "F" -> "H" [label="4,00"];
+  "G" -> "I" [label="3,00"];
+  "G" -> "J" [label="3,00"];
+  "G" -> "K" [label="3,00"];
+  "H" -> "L" [label="2,00"];
+  "I" -> "L" [label="1,00"];
+  "J" -> "End" [label="0,00"];
+  "K" -> "L" [label="1,00"];
+  "L" -> "End" [label="0,00"];
+}
